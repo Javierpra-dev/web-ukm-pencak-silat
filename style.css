@@ -5691,387 +5691,36 @@ footer {
 }
 
 /* ============================================================================
-   16. PENYEMPURNAAN TATA LETAK MOBILE (HP 360px - 767px, TERANG & GELAP)
+   16. VERSI MOBILE PADAT & NYAMAN (HANYA <= 640px — DESKTOP TIDAK BERUBAH)
    ============================================================================ */
 section[id],
 footer[id] {
   scroll-margin-top: 84px;
 }
 
-@media (max-width: 767px) {
-  section[id],
-  footer[id] {
-    scroll-margin-top: 70px;
-  }
-
-  /* Section & Card Spacing Lebih Ringkas dan Proporsional di HP */
-  .section {
-    padding: 52px 0;
-  }
-
-  .section-head {
-    margin-bottom: 26px;
-  }
-
-  .section-title {
-    font-size: clamp(1.62rem, 6.2vw, 2.05rem);
-  }
-
-  .bento-card {
-    padding: 20px 18px;
-  }
-
-  /* Hero Mobile: Rapih, Padat, Tanpa Penumpukan Teks */
-  .hero {
-    padding: 28px 0 46px;
-  }
-
-  .hero-split {
-    gap: 28px;
-    margin-bottom: 32px;
-  }
-
-  .luxury-eyebrow-wrap {
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .luxury-eyebrow-wrap .badge-pill {
-    font-size: 0.72rem;
-    padding: 6px 12px;
-    line-height: 1.35;
-  }
-
-  .hero-headline {
-    font-size: clamp(2.05rem, 8.8vw, 2.65rem);
-    margin-bottom: 16px;
-  }
-
-  .hero-subtext {
-    font-size: 0.96rem;
-    line-height: 1.65;
-    margin-bottom: 22px;
-  }
-
-  .hero-cta-note {
-    font-size: 0.86rem;
-    margin-bottom: 8px;
-  }
-
-  /* Foto Bersama Hero: Caption dipindah rapi ke bawah foto agar wajah tidak tertutup */
-  .hero-group-card {
-    padding: 10px;
-    margin-bottom: 24px;
-  }
-
-  .photo-frame.aspect-hero-group {
-    aspect-ratio: auto;
-    display: flex;
-    flex-direction: column;
-    border-radius: 14px;
-    background-color: var(--card-surface);
-    border: 1px solid var(--card-border);
-  }
-
-  .photo-frame.aspect-hero-group img {
-    aspect-ratio: 16 / 10;
-    height: auto;
-    width: 100%;
-  }
-
-  .hero-photo-scrim {
-    display: none;
-  }
-
-  .hero-caption-overlay {
-    position: static;
-    padding: 14px 14px 16px;
-    background-color: var(--card-surface);
-    border-top: 1px solid var(--card-border);
-    gap: 10px;
-  }
-
-  .hero-caption-overlay .caption-kicker {
-    color: var(--accent-gold);
-    font-size: 0.72rem;
-  }
-
-  .hero-caption-overlay #heroGroupCaption {
-    color: var(--text-main);
-    font-size: 1.05rem;
-    line-height: 1.3;
-  }
-
-  .hero-caption-overlay .hero-caption-badge {
-    background-color: var(--card-bg);
-    color: var(--text-main);
-    border-color: var(--accent-gold-border);
-    font-size: 0.75rem;
-    padding: 5px 12px;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  /* Kartu Statistik Hero: Horizontal Ringkas (Ikon Kiri, Angka & Info Kanan) */
-  .stats-grid {
-    gap: 12px;
-  }
-
-  .stat-bento-card {
-    display: grid;
-    grid-template-columns: 44px 1fr;
-    column-gap: 14px;
-    row-gap: 2px;
-    align-items: center;
-    padding: 16px;
-  }
-
-  .stat-icon-badge {
-    grid-row: 1 / span 3;
-    align-self: center;
-    margin-bottom: 0;
-  }
-
-  .stat-number {
-    font-size: 1.55rem;
-  }
-
-  .stat-title {
-    font-size: 0.92rem;
-  }
-
-  .stat-note {
-    font-size: 0.85rem;
-    line-height: 1.4;
-  }
-
-  /* Seragam 3D: HUD diletakkan rapi di bawah karakter agar tidak menabrak hotspot 04 / kaki */
-  .viewer-stage-col {
-    flex-direction: column;
-    min-height: auto;
-    padding: 22px 14px 18px;
-    gap: 8px;
-  }
-
-  .pendekar-character-frame {
-    width: min(265px, 72vw);
-    height: 360px;
-  }
-
-  .pendekar-stage-hud {
-    position: static;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    padding: 0 4px;
-    margin-top: 4px;
-  }
-
-  .hud-badge-pill {
-    font-size: 0.74rem;
-    padding: 5px 12px;
-  }
-
-  .hud-subtext {
-    font-size: 0.8rem;
-  }
-
-  .viewer-info-col {
-    padding: 22px 16px;
-  }
-
-  /* Timeline Jejak Tanding: Lebih Lega dan Terbaca */
-  .marquee-bar {
-    margin-bottom: 32px;
-  }
-
-  .timeline-vertical {
-    margin-left: 8px;
-    padding-left: 20px;
-    gap: 16px;
-  }
-
-  .tl-item-card {
-    padding: 18px 16px;
-  }
-
-  .tl-dot {
-    left: -28px;
-    top: 22px;
-  }
-
-  .tl-item-card h3 {
-    font-size: 1.28rem !important;
-    line-height: 1.28;
-  }
-
-  /* CTA & Footer: Ruang Aman untuk Tombol WA Mengambang */
-  .section-cta {
-    padding: 40px 0 56px;
-  }
-
-  .cta-red-card {
-    padding: 32px 22px;
-  }
-
-  .footer {
-    padding: 46px 0 92px;
-  }
-}
-
-@media (max-width: 520px) {
-  /* Header Mobile: Satu Baris Rapi Tanpa Patah */
-  .nav-inner {
-    height: 64px;
-    gap: 8px;
-  }
-
-  .nav-brand {
-    gap: 8px;
-    min-width: 0;
-  }
-
-  .nav-logo {
-    width: 36px;
-    height: 36px;
-  }
-
-  .nav-ukm-name {
-    font-size: 0.88rem;
-    white-space: nowrap;
-  }
-
-  .hamburger {
-    width: 38px;
-    height: 38px;
-  }
-
-  /* Tombol CTA Hero Sejajar 2 Kolom Rapi */
-  .hero-cta-group {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .hero-cta-group .btn {
-    width: 100%;
-    padding: 11px 10px;
-    font-size: 0.86rem;
-    min-height: 44px;
-  }
-
-  /* Pusat Medali IPSI di Orbit Hero: Pas di Dalam Lingkaran Emas */
-  .orbit-stage {
-    width: min(336px, 90vw);
-    height: min(336px, 90vw);
-  }
-
-  .ipsi-center-node {
-    width: 98px;
-    height: 98px;
-    padding: 8px;
-  }
-
-  .ipsi-fallback-kicker {
-    font-size: 0.45rem;
-    letter-spacing: 0.1em;
-    line-height: 1.15;
-  }
-
-  .ipsi-fallback-title {
-    font-size: 1.35rem;
-  }
-
-  .ipsi-fallback-rule {
-    width: 24px;
-    margin: 3px 0;
-  }
-
-  .ipsi-fallback-sub {
-    font-size: 0.46rem;
-    letter-spacing: 0.05em;
-    line-height: 1.15;
-  }
-
-  .perguruan-orbit-anchor {
-    width: 62px;
-    height: 62px;
-    margin-top: -31px;
-    margin-left: -31px;
-  }
-
-  .orbit-live-spotlight {
-    padding: 12px 14px;
-  }
-
-  /* Kartu Perguruan Grid 2 Kolom Rapi di 360px - 420px */
-  .perguruan-grid {
-    gap: 12px;
-  }
-
-  .perguruan-card {
-    flex: 0 1 calc(50% - 6px);
-    min-width: 136px;
-    padding: 18px 12px;
-    gap: 10px;
-  }
-
-  .perguruan-card-logo {
-    width: 74px;
-    height: 74px;
-    padding: 8px;
-  }
-
-  .perguruan-card-name {
-    font-size: 0.9rem;
-    line-height: 1.25;
-  }
-
-  .perguruan-card-hint {
-    font-size: 0.78rem;
-  }
-}
-
-/* ============================================================================
-   16b. SKALA RINGKAS KHUSUS LAYAR HP <= 480px (360px - 420px)
-   Desktop (> 480px), modal atlet, & kartu atlet tidak diubah.
-   ============================================================================ */
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   html,
   body {
     overflow-x: hidden;
   }
 
-  /* 5. Padding horizontal section 16px & jarak antar section dikurangi ~30% */
-  .container {
-    padding: 0 16px;
+  section[id],
+  footer[id] {
+    scroll-margin-top: 62px;
   }
 
-  .section {
-    padding: 36px 0;
+  img {
+    max-width: 100%;
   }
 
-  .section-head {
-    margin-bottom: 18px;
-    gap: 10px;
+  /* 7. HEADER: Tinggi maks 56px, satu baris rapi (logo, nama, toggle, Gabung, hamburger) */
+  .navbar {
+    max-height: 56px;
   }
 
-  .section-cta {
-    padding: 28px 0 38px;
-  }
-
-  .hero {
-    padding: 20px 0 34px;
-  }
-
-  .hero-split {
-    gap: 20px;
-    margin-bottom: 22px;
-  }
-
-  /* 3. Header compact satu baris: logo kecil + nama ringkas + toggle + Gabung + hamburger */
   .nav-inner {
-    height: 56px;
+    height: 54px;
+    max-height: 56px;
     gap: 6px;
   }
 
@@ -6082,8 +5731,8 @@ footer[id] {
   }
 
   .nav-logo {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     padding: 1px;
   }
 
@@ -6094,7 +5743,8 @@ footer[id] {
     text-overflow: ellipsis;
   }
 
-  .nav-univ-name {
+  .nav-univ-name,
+  .theme-toggle-label {
     display: none;
   }
 
@@ -6104,8 +5754,10 @@ footer[id] {
   }
 
   .theme-toggle-btn {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
     padding: 0;
     justify-content: center;
   }
@@ -6117,13 +5769,14 @@ footer[id] {
 
   .nav-cta-desktop {
     padding: 5px 10px;
-    min-height: 34px;
+    min-height: 32px;
+    max-height: 32px;
     font-size: 0.75rem;
   }
 
   .hamburger {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     gap: 4px;
   }
 
@@ -6131,47 +5784,75 @@ footer[id] {
     width: 15px;
   }
 
-  /* 1. Ukuran judul hero & judul section */
+  /* 2. JARAK: Padding horizontal 16px, vertikal section 32px, padding kartu 12-14px, gap 12px */
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 32px 0;
+  }
+
+  .section-head {
+    margin-bottom: 16px;
+    gap: 8px;
+  }
+
+  .section-cta {
+    padding: 24px 0 32px;
+  }
+
+  .hero {
+    padding: 18px 0 32px;
+  }
+
+  .hero-split {
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .profile-bento,
+  .athletes-grid,
+  .leaders-bento,
+  .board-bento,
+  .perguruan-grid,
+  .timeline-vertical,
+  .agenda-grid,
+  .faq-accordion,
+  .testimonials-grid,
+  .hotspot-cards-list {
+    gap: 12px;
+  }
+
+  /* 1. UKURAN DASAR: Judul hero, judul section, judul kartu, paragraf 14px, label/chip 11px, tombol */
   .hero-headline {
-    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
     line-height: 1.15;
-    margin-bottom: 12px;
-  }
-
-  .section-title {
-    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
-    line-height: 1.18;
-  }
-
-  .card-heading {
-    font-size: 1.18rem;
     margin-bottom: 10px;
   }
 
-  .card-subheading {
-    font-size: 1.08rem;
-    margin-bottom: 12px;
+  .section-title {
+    font-size: clamp(1.25rem, 5vw, 1.6rem);
+    line-height: 1.18;
   }
 
-  .cta-heading {
-    font-size: clamp(1.35rem, 6vw, 1.85rem);
-    line-height: 1.15;
+  .card-heading,
+  .card-subheading,
+  .agenda-card-title,
+  .cta-heading,
+  .tl-item-card h3 {
+    font-size: 1.0625rem !important;
+    line-height: 1.25;
+    margin-bottom: 8px;
   }
 
-  .champion-city-big {
-    font-size: 1.45rem;
-  }
-
-  .leader-name {
-    font-size: 1.15rem;
-  }
-
-  .board-member-name,
-  .agenda-card-title {
+  .perguruan-card-name,
+  .hotspot-detail-title,
+  .testimonial-name {
     font-size: 1rem;
+    line-height: 1.25;
   }
 
-  /* 2. Paragraf 14px, label/chip 11-12px, & tombol padding lebih kecil */
   .hero-subtext,
   .hero-cta-note,
   .section-lead-note,
@@ -6180,23 +5861,26 @@ footer[id] {
   .dot-list li,
   .viewer-help-text,
   .hotspot-detail-text,
-  .champion-event-summary,
   .tl-meta-bar,
   .agenda-card-desc,
   .faq-answer,
   .testimonial-quote,
   .cta-subtext,
   .photo-small-caption,
-  .stat-note,
   .perguruan-modal-desc,
   .footer-icon-link,
   .footer-icon-row {
     font-size: 0.875rem;
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   .hero-subtext {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
+  }
+
+  .hero-cta-note {
+    margin-bottom: 6px;
+    font-size: 0.8125rem;
   }
 
   .section-eyebrow,
@@ -6206,200 +5890,614 @@ footer[id] {
   .cta-kicker,
   .identity-chip-label,
   .footer-quick-label,
-  .spotlight-kicker {
-    font-size: 0.6875rem;
-  }
-
-  .luxury-eyebrow-wrap .badge-pill,
+  .spotlight-kicker,
   .badge-pill,
   .champion-rank-chip,
   .champion-year-chip,
-  .hero-caption-overlay .hero-caption-badge,
   .hotspot-zoom-chip,
-  .perguruan-card-hint {
-    font-size: 0.72rem;
+  .perguruan-card-hint,
+  .cd-box small {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  .badge-pill {
     padding: 4px 10px;
   }
 
-  .btn:not(.athlete-modal-share-btn) {
-    padding: 8px 14px;
-    min-height: 38px;
-    font-size: 0.8125rem;
-  }
-
-  .btn-sm:not(.athlete-modal-share-btn) {
-    padding: 7px 12px;
-    min-height: 36px;
-    font-size: 0.78rem;
-  }
-
-  .hero-cta-group {
+  .luxury-eyebrow-wrap {
     gap: 8px;
     margin-bottom: 10px;
   }
 
+  .luxury-gold-divider {
+    margin-bottom: 12px;
+  }
+
+  .btn:not(.athlete-modal-share-btn) {
+    max-height: 40px;
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .btn-sm:not(.athlete-modal-share-btn) {
+    max-height: 38px;
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 0.8125rem;
+  }
+
+  .hero-cta-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
   .hero-cta-group .btn {
+    width: 100%;
     padding: 8px 10px;
-    min-height: 38px;
-    font-size: 0.8rem;
   }
 
-  /* 4. Diagram logo hero maks 85% layar, tengah, tinggi otomatis; foto/gambar max-width 100% */
-  img {
-    max-width: 100%;
-  }
-
+  /* 5. HERO: Diagram logo maks 75% lebar layar, tengah; Foto dokumentasi maks tinggi 220px */
   .orbit-stage {
-    width: min(85vw, 310px);
-    max-width: 85vw;
+    width: 75vw;
+    max-width: 280px;
     height: auto;
     aspect-ratio: 1 / 1;
     margin: 0 auto;
   }
 
   .ipsi-center-node {
-    width: 86px;
-    height: 86px;
+    width: 76px;
+    height: 76px;
     padding: 6px;
   }
 
+  .ipsi-fallback-kicker {
+    font-size: 0.42rem;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+  }
+
   .ipsi-fallback-title {
-    font-size: 1.2rem;
+    font-size: 1.08rem;
+  }
+
+  .ipsi-fallback-rule {
+    width: 20px;
+    margin: 2px 0;
+  }
+
+  .ipsi-fallback-sub {
+    font-size: 0.42rem;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
   }
 
   .perguruan-orbit-anchor {
-    width: 56px;
-    height: 56px;
-    margin-top: -28px;
-    margin-left: -28px;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    margin-left: -24px;
   }
 
   .orbit-live-spotlight {
-    padding: 10px 12px;
-    margin-top: 10px;
+    padding: 8px 12px;
+    margin-top: 8px;
   }
 
   .spotlight-name {
-    font-size: 0.96rem;
+    font-size: 0.9rem;
   }
 
-  /* 5. Padding kartu 14px (tidak menyentuh kartu atlet & modal atlet) */
+  .spotlight-nav-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .hero-group-card {
+    padding: 8px;
+    margin-bottom: 14px;
+  }
+
+  .photo-frame.aspect-hero-group {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    background-color: var(--card-surface);
+    border: 1px solid var(--card-border);
+  }
+
+  .photo-frame.aspect-hero-group img {
+    width: 100%;
+    height: 200px;
+    max-height: 220px;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .hero-photo-scrim {
+    display: none;
+  }
+
+  .hero-caption-overlay {
+    position: static;
+    padding: 10px 12px;
+    background-color: var(--card-surface);
+    border-top: 1px solid var(--card-border);
+    gap: 6px;
+  }
+
+  .hero-caption-overlay .caption-kicker {
+    color: var(--accent-gold);
+  }
+
+  .hero-caption-overlay #heroGroupCaption {
+    color: var(--text-main);
+    font-size: 0.94rem;
+    line-height: 1.25;
+  }
+
+  .hero-caption-overlay .hero-caption-badge {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border-color: var(--accent-gold-border);
+    font-size: 0.6875rem;
+    padding: 4px 10px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* 4a. STATISTIK HERO: 3 kolom kecil sejajar (bukan tumpuk tinggi) */
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat-bento-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 6px;
+    gap: 3px;
+  }
+
+  .stat-icon-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+  }
+
+  .stat-icon-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .stat-number {
+    font-size: 0.95rem;
+    line-height: 1.15;
+  }
+
+  .stat-title {
+    font-size: 0.6875rem;
+    line-height: 1.2;
+  }
+
+  .stat-note {
+    font-size: 0.65rem;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Padding umum kartu non-atlet 12-14px */
   .bento-card,
-  .stat-bento-card,
-  .perguruan-card,
-  .champion-bento,
-  .leader-card,
-  .board-card-row,
   .tl-item-card,
   .agenda-bento-card,
   .testimonial-card,
   .hotspot-detail-card,
   .viewer-info-col,
   .live-training-countdown {
-    padding: 14px;
+    padding: 13px 14px;
   }
 
   .cta-red-card {
-    padding: 20px 16px;
-    gap: 16px;
+    padding: 18px 14px;
+    gap: 14px;
   }
 
-  .hero-group-card {
-    padding: 8px;
-    margin-bottom: 18px;
+  .bento-profile-desc {
+    gap: 14px;
   }
 
-  .hero-caption-overlay {
-    padding: 12px 14px;
+  .identity-highlights-grid {
+    padding-top: 12px;
     gap: 8px;
   }
 
-  .hero-caption-overlay #heroGroupCaption {
-    font-size: 0.96rem;
-  }
-
-  .stat-icon-badge {
-    width: 38px;
-    height: 38px;
-  }
-
-  .stat-number {
-    font-size: 1.32rem;
-  }
-
-  .stat-title {
-    font-size: 0.85rem;
-  }
-
   .identity-chip-item {
-    padding: 10px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .identity-chip-icon {
+    width: 28px;
+    height: 28px;
   }
 
   .identity-chip-value {
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
+  }
+
+  .info-pair-block {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+
+  .missions-list {
+    gap: 8px;
+  }
+
+  .photo-frame.aspect-training {
+    max-height: 210px;
   }
 
   .cd-box {
-    padding: 8px 4px;
+    padding: 6px 4px;
   }
 
   .cd-box span {
-    font-size: 1.32rem;
+    font-size: 1.2rem;
   }
 
-  .cd-box small {
-    font-size: 0.6875rem;
+  .schedule-actions-row {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  /* 4d. GRID LOGO PERGURUAN: 2 kolom, logo 56px */
+  .perguruan-card {
+    flex: 0 1 calc(50% - 6px);
+    min-width: 132px;
+    padding: 12px 10px;
+    gap: 8px;
+  }
+
+  .perguruan-card-logo {
+    width: 56px;
+    height: 56px;
+    padding: 6px;
+  }
+
+  .perguruan-card-name {
+    font-size: 0.875rem;
+  }
+
+  /* SERAGAM 3D: Ringkas & HUD rapi di bawah karakter */
+  .viewer-stage-col {
+    flex-direction: column;
+    min-height: auto;
+    padding: 16px 12px 14px;
+    gap: 8px;
   }
 
   .pendekar-character-frame {
-    width: min(230px, 68vw);
-    height: 315px;
+    width: min(210px, 62vw);
+    height: 285px;
   }
 
-  .hotspot-detail-title {
-    font-size: 0.88rem;
+  .pendekar-stage-hud {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 0 4px;
   }
 
-  .team-avatar-lg {
-    width: 58px;
-    height: 58px;
+  .hud-badge-pill {
+    font-size: 0.6875rem;
+    padding: 4px 10px;
   }
 
-  .team-avatar-lg .team-initials-text {
-    font-size: 1.32rem;
+  .hud-subtext {
+    font-size: 0.75rem;
   }
 
-  .team-avatar-md {
-    width: 50px;
-    height: 50px;
+  /* 4b. PRESTASI UKM (9 kartu): 2 kolom kecil */
+  .champions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
   }
 
-  .team-avatar-md .team-initials-text {
-    font-size: 1.15rem;
+  .champion-bento {
+    padding: 11px 12px;
+    gap: 8px;
+  }
+
+  .champion-bento:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .champion-top-row {
+    gap: 4px;
+  }
+
+  .champion-rank-chip,
+  .champion-year-chip {
+    padding: 3px 7px;
+  }
+
+  .champion-trophy-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .champion-city-big {
+    font-size: 1.0625rem;
+    line-height: 1.15;
+  }
+
+  .champion-event-summary {
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  /* 3. KARTU ATLET (HANYA TATA LETAK MOBILE, FUNGSI MODAL TETAP)
+     Avatar 44px di samping nama, ringkas ~40% tinggi awal, maks 2 chip 1 baris ellipsis */
+  .athlete-bento-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 6px;
+    padding: 12px 13px;
+    align-items: center;
+  }
+
+  .athlete-photo-wrap {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: start;
+    padding-top: 0;
+  }
+
+  .athlete-avatar-circle {
+    width: 44px;
+    height: 44px;
+    border-width: 1.5px;
+  }
+
+  .athlete-initials-text {
+    font-size: 0.95rem;
+  }
+
+  .athlete-info-col {
+    display: contents;
+  }
+
+  .athlete-name-big {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1rem;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .athlete-meta-row {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .athlete-bento-card .field-label {
+    display: none;
+  }
+
+  .athlete-stat-red {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .athlete-mini-counters {
+    gap: 4px;
+  }
+
+  .athlete-mini-pill {
+    padding: 2px 6px;
+    font-size: 0.6875rem;
+  }
+
+  .pill-list-wrap {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 2px 0 0;
+  }
+
+  .athlete-title-chip {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    min-width: 0;
+  }
+
+  .athlete-title-chip:nth-child(n+3) {
+    display: none;
+  }
+
+  .athlete-chip-rank {
+    flex-shrink: 0;
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+
+  .athlete-chip-event {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.6875rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .athlete-placeholder-box {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  .athlete-card-action-bar {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin: 2px 0 0;
+    padding-top: 6px;
+  }
+
+  .btn-athlete-view-all {
+    font-size: 0.75rem;
+  }
+
+  /* 4c. TIM PENGURUS: Avatar 36px, kartu satu baris ringkas per orang */
+  .leaders-bento {
+    margin-bottom: 12px;
   }
 
   .leader-card,
   .board-card-row {
-    gap: 12px;
+    padding: 10px 12px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .team-avatar-lg,
+  .team-avatar-md {
+    width: 36px;
+    height: 36px;
+    border-width: 1.5px;
+  }
+
+  .team-avatar-lg .team-initials-text,
+  .team-avatar-md .team-initials-text {
+    font-size: 0.84rem;
+  }
+
+  .team-member-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .team-member-info .card-kicker {
+    margin-bottom: 0 !important;
+  }
+
+  .leader-name,
+  .board-member-name {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  .board-recruit-cta {
+    font-size: 0.75rem;
+    margin-top: 1px;
+  }
+
+  /* JEJAK TANDING, FAQ & FOOTER RINGKAS */
+  .marquee-bar {
+    padding: 10px 0;
+    margin-bottom: 24px;
+  }
+
+  .timeline-vertical {
+    margin-left: 6px;
+    padding-left: 18px;
+  }
+
+  .tl-dot {
+    left: -26px;
+    top: 18px;
+    width: 12px;
+    height: 12px;
   }
 
   .faq-trigger {
-    min-height: 48px;
-    padding: 12px 14px;
-    font-size: 0.88rem;
+    min-height: 44px;
+    padding: 11px 13px;
+    gap: 10px;
+    font-size: 0.875rem;
+  }
+
+  .faq-q-num {
+    width: 24px;
+    height: 24px;
+    font-size: 0.6875rem;
   }
 
   .faq-panel {
-    padding: 0 14px 14px;
+    padding: 0 13px 12px;
   }
 
   .footer {
-    padding: 36px 0 84px;
+    padding: 32px 0 84px;
+  }
+
+  .footer-grid {
+    gap: 20px;
+    padding-bottom: 20px;
   }
 
   .footer-socials a {
     padding: 9px 12px;
-    font-size: 0.84rem;
+    font-size: 0.8125rem;
+  }
+
+  .footer-quick-nav {
+    padding: 14px 0;
+  }
+
+  .footer-quick-links {
+    gap: 8px 16px;
+  }
+
+  .footer-quick-links a,
+  .footer-bottom,
+  .back-top-link {
+    font-size: 0.8125rem;
+  }
+
+  /* 6. TOMBOL WHATSAPP MENGAMBANG: 48px, jarak 16px dari tepi */
+  .floating-wa-btn {
+    width: 48px;
+    height: 48px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .floating-wa-btn svg {
+    width: 22px;
+    height: 22px;
   }
 }
 
