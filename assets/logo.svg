@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect x="2" y="2" width="116" height="116" rx="26" fill="#111111"/>
+  <circle cx="60" cy="60" r="38" stroke="#F6F5F1" stroke-width="2" stroke-opacity="0.25"/>
+  <!-- Minimalist Silat Shield & Blade Mark -->
+  <path d="M60 22L74 48L96 52L78 68L82 94L60 80L38 94L42 68L24 52L46 48L60 22Z" fill="#D7263D"/>
+  <circle cx="60" cy="58" r="10" fill="#FFFFFF"/>
+</svg>

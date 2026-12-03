@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKM Pencak Silat Universitas Semarang (USM) — Satu Wadah untuk Semua Perguruan</title>
+  <meta name="description" content="Profil resmi UKM Pencak Silat Universitas Semarang (USM). Menaungi seluruh perguruan di bawah IPSI, peraih Juara Umum di Surabaya, Kendal, dan Semarang." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+  />
+  <link rel="icon" type="image/png" href="assets/logos/ukm-usm.png" />
+
+  <!-- Open Graph / Social Sharing (WhatsApp, Facebook, LinkedIn) -->
+  <!-- Catatan saat publish: ganti domain contoh di og:url, og:image, & twitter:image dengan URL produksi Anda -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="UKM Pencak Silat USM" />
+  <meta property="og:url" content="https://ukmpencaksilat-usm.vercel.app/" />
+  <meta property="og:title" content="UKM Pencak Silat Universitas Semarang (USM) — Satu Wadah untuk Semua Perguruan" />
+  <meta property="og:description" content="Wadah resmi mahasiswa lintas perguruan pencak silat di Universitas Semarang di bawah naungan IPSI. Peraih 9x Juara Umum di Surabaya, Kendal, Semarang, Magelang, dan Kebumen." />
+  <meta property="og:image" content="https://ukmpencaksilat-usm.vercel.app/assets/photos/foto-bersama-ukm.jpg" />
+  <meta property="og:image:alt" content="Foto bersama keluarga besar UKM Pencak Silat Universitas Semarang (USM)" />
+
+  <!-- Twitter / X Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UKM Pencak Silat Universitas Semarang (USM) — Satu Wadah untuk Semua Perguruan" />
+  <meta name="twitter:description" content="Wadah resmi mahasiswa lintas perguruan pencak silat di Universitas Semarang di bawah naungan IPSI. Latihan Senin &amp; Selasa di Auditorium USM." />
+  <meta name="twitter:image" content="https://ukmpencaksilat-usm.vercel.app/assets/photos/foto-bersama-ukm.jpg" />
+  <meta name="twitter:image:alt" content="Foto bersama keluarga besar UKM Pencak Silat Universitas Semarang (USM)" />
+
+  <!-- Google Fonts: Cormorant Garamond (Luxury Serif), Plus Jakarta Sans, Space Grotesk, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=20261130" />
+</head>
+<body>
+  <!-- LUXURY CURTAIN PRELOADER -->
+  <div class="luxury-preloader" id="luxuryPreloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-crest">
+        <span class="preloader-ring-outer"></span>
+        <span class="preloader-ring-inner"></span>
+        <img src="assets/logos/ukm-usm.png" alt="Lambang UKM Pencak Silat USM" />
+      </div>
+      <span class="preloader-kicker">UNIVERSITAS SEMARANG</span>
+      <div class="preloader-title">UKM Pencak Silat</div>
+      <div class="preloader-line-wrap">
+        <div class="preloader-line-fill" id="preloaderLine"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK MODE AMBIENCE CANVAS & TOP GOLDEN SCROLL PROGRESS -->
+  <canvas class="dark-ambience-canvas" id="darkAmbienceCanvas" aria-hidden="true"></canvas>
+  <div class="theme-eclipse-wave" id="themeEclipseWave" aria-hidden="true"></div>
+  <div class="scroll-gold-progress" id="scrollGoldProgress" aria-hidden="true"></div>
+
+  <!-- FLOATING CHAPTER CURIOSITY PILL (POJOK KANAN BAWAH) -->
+  <div class="chapter-curiosity-pill" id="chapterCuriosityPill">
+    <span class="chapter-pulse-dot"></span>
+    <span class="chapter-pill-text" id="chapterPillText">JELAJAHI • 7 PERGURUAN &amp; 3X JUARA UMUM</span>
+  </div>
+  <!-- Filter SVG Super-HD / 4K Clarity untuk ketajaman foto -->
+  <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <filter id="super-hd-clarity" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3 3" kernelMatrix="0 -0.2 0 -0.2 1.8 -0.2 0 -0.2 0" preserveAlpha="true" result="sharpened" />
+        <feComponentTransfer in="sharpened">
+          <feFuncR type="linear" slope="1.02" intercept="-0.008" />
+          <feFuncG type="linear" slope="1.02" intercept="-0.008" />
+          <feFuncB type="linear" slope="1.02" intercept="-0.008" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ====================================================================
+       1. NAVBAR (Logo UKM di kiri, menu di kanan, tombol Gabung merah)
+       ==================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="Beranda UKM Pencak Silat Universitas Semarang">
+        <img src="assets/logos/ukm-usm.png" alt="Logo UKM Pencak Silat USM" class="nav-logo" id="navLogo" width="42" height="42" />
+        <div class="nav-brand-text">
+          <span class="nav-ukm-name" id="navUkmName">UKM Pencak Silat</span>
+          <span class="nav-univ-name" id="navUnivName">Universitas Semarang (USM)</span>
+        </div>
+      </a>
+
+      <div class="nav-menu-backdrop" id="navMenuBackdrop" aria-hidden="true"></div>
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <div class="nav-menu-mobile-head">
+          <span class="nav-menu-mobile-title">Menu Navigasi</span>
+          <button type="button" class="nav-menu-close-btn" id="navCloseBtn" aria-label="Tutup Menu">
+            &times;
+          </button>
+        </div>
+        <a href="#profil" class="nav-link" data-section="profil">Profil</a>
+        <a href="#perguruan" class="nav-link" data-section="perguruan">Perguruan</a>
+        <a href="#prestasi" class="nav-link" data-section="prestasi">Prestasi</a>
+        <a href="#tim" class="nav-link" data-section="tim">Tim</a>
+        <a href="#tanding" class="nav-link" data-section="tanding">Tanding</a>
+        <a href="#agenda" class="nav-link" data-section="agenda">Agenda</a>
+        <a href="#cta-akhir" class="btn btn-red nav-cta-mobile">Gabung Sekarang</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="themeToggleBtn"
+          aria-label="Ganti Mode Gelap atau Terang"
+          title="Ganti Mode Gelap / Terang"
+        >
+          <!-- Ikon Bulan (Tampil saat Mode Terang) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Ikon Matahari (Tampil saat Mode Gelap) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span class="theme-toggle-label" id="themeToggleLabel">Gelap</span>
+        </button>
+        <a href="#cta-akhir" class="btn btn-red btn-sm nav-cta-desktop">Gabung</a>
+        <button type="button" class="hamburger" id="navToggle" aria-label="Buka Menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. HERO LUXURY: ANIMASI LOGO IPSI + PERGURUAN MELAYANG, FOTO BERSAMA & STATISTIK
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <!-- Gradient Mesh Blur Lembut (Merah -> Salmon -> Krem Emas) & Ornamen Garis Halus -->
+      <div class="hero-mesh-blur" aria-hidden="true"></div>
+      <div class="hero-mesh-blur-left" aria-hidden="true"></div>
+      <div class="hero-luxury-gridlines" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-split">
+          <!-- Kolom Kiri: Headline Luxury & Tombol Magnetic Shimmer -->
+          <div class="hero-copy">
+            <div class="luxury-eyebrow-wrap" id="heroEyebrowWrap">
+              <span class="luxury-diamond"></span>
+              <span class="badge-pill badge-cream" id="heroEyebrow">UKM PENCAK SILAT • UNIVERSITAS SEMARANG (USM)</span>
+            </div>
+
+            <h1 class="hero-headline" id="heroHeadline">
+              Satu wadah untuk <span class="serif-luxury-italic">semua perguruan.</span>
+            </h1>
+
+            <div class="luxury-gold-divider" id="heroDivider">
+              <span class="divider-line"></span>
+              <span class="divider-gem"></span>
+              <span class="divider-line"></span>
+            </div>
+
+            <p class="hero-subtext" id="heroSubtext"></p>
+
+            <div class="hero-cta-group" id="heroCtaGroup">
+              <a href="#cta-akhir" class="btn btn-red btn-luxury-shimmer magnetic-btn" id="heroPrimaryBtn">Gabung Sekarang</a>
+              <a href="#prestasi" class="btn btn-outline btn-luxury-outline magnetic-btn" id="heroSecondaryBtn">Lihat Prestasi</a>
+            </div>
+            <p class="hero-cta-note" id="heroCtaNote">Gratis · Terbuka untuk semua mahasiswa USM</p>
+          </div>
+
+          <!-- Kolom Kanan: Animasi Inti Luxury — Pusat IPSI & Orbit Astrolabe Logo Perguruan Melayang -->
+          <div class="orbit-stage-wrap">
+            <div class="orbit-stage" id="orbitStage" aria-label="Visualisasi Naungan IPSI dan Perguruan Silat">
+              <!-- Halo Gradasi Lembut (Merah-Salmon-Krem) Berdenyut di Belakang IPSI -->
+              <div class="ipsi-pulse-halo" aria-hidden="true"></div>
+              <div class="ipsi-ambient-ring" aria-hidden="true"></div>
+
+              <!-- SVG Astrolabe Luxury Rings & Garis Orbit Penghubung Perguruan ke IPSI -->
+              <svg class="orbit-svg" id="orbitSvg" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                  <linearGradient id="goldLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#D7263D" stop-opacity="0.45" />
+                    <stop offset="50%" stop-color="#C5A059" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#F4E3B2" stop-opacity="0.3" />
+                  </linearGradient>
+                </defs>
+                <!-- Cincin Astrolabe Luar yang Berputar Sangat Pelan -->
+                <circle cx="250" cy="250" r="218" class="orbit-ring-astrolabe" />
+                <circle cx="250" cy="250" r="175" class="orbit-ring-dashed" />
+                <circle cx="250" cy="250" r="112" class="orbit-ring-inner" />
+                <!-- Ornamen Kompas 4 Penjuru -->
+                <path d="M250 18 L250 38 M250 462 L250 482 M18 250 L38 250 M462 250 L482 250" stroke="#C5A059" stroke-width="1.5" stroke-opacity="0.55" />
+                <g id="orbitSpokesGroup"></g>
+              </svg>
+
+              <!-- Pusat: Medali Logo IPSI Ukuran Besar -->
+              <div class="ipsi-center-node" id="ipsiCenterNode">
+                <!-- Diisi oleh script.js dari data.js -->
+              </div>
+
+              <!-- Sekeliling: Logo-Logo Perguruan Melayang (Jumlah Otomatis dari data.js) -->
+              <div class="floating-nodes-layer" id="floatingNodesLayer">
+                <!-- Diisi oleh script.js dari data.js -->
+              </div>
+            </div>
+
+            <!-- Live Spotlight Ticker Perguruan yang Sedang Disorot Otomatis + Indikator Carousel -->
+            <div class="orbit-live-spotlight" id="orbitLiveSpotlight" role="region" aria-label="Sorotan perguruan naungan">
+              <div class="spotlight-top-row">
+                <button type="button" class="spotlight-nav-btn" id="spotlightPrevBtn" aria-label="Perguruan sebelumnya">
+                  &lsaquo;
+                </button>
+                <button type="button" class="spotlight-info-btn" id="spotlightInfoBtn" aria-label="Lihat detail perguruan yang disorot">
+                  <span class="spotlight-kicker">SOROTAN PAGURON</span>
+                  <strong class="spotlight-name" id="spotlightPerguruanName">IKSPI Kera Sakti</strong>
+                  <span class="spotlight-action">Lihat detail &rarr;</span>
+                </button>
+                <button type="button" class="spotlight-nav-btn" id="spotlightNextBtn" aria-label="Perguruan berikutnya">
+                  &rsaquo;
+                </button>
+              </div>
+              <div class="spotlight-dots" id="spotlightDots" role="tablist" aria-label="Pilih perguruan"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Foto Bersama Seluruh Anggota dalam Bingkai Galeri Mewah -->
+        <figure class="hero-group-card luxury-gallery-frame" id="heroGalleryCard">
+          <div class="luxury-frame-corner corner-tl"></div>
+          <div class="luxury-frame-corner corner-tr"></div>
+          <div class="luxury-frame-corner corner-bl"></div>
+          <div class="luxury-frame-corner corner-br"></div>
+
+          <div class="photo-frame aspect-hero-group" id="heroPhotoRevealMask">
+            <img
+              src="assets/photos/foto-bersama-ukm.jpg"
+              alt="Foto Bersama Anggota UKM Pencak Silat Universitas Semarang"
+              id="heroGroupPhoto"
+              fetchpriority="high"
+            />
+            <div class="photo-luxury-sheen" aria-hidden="true"></div>
+            <div class="hero-photo-scrim" aria-hidden="true"></div>
+            <figcaption class="hero-group-caption hero-caption-overlay">
+              <div class="caption-left">
+                <span class="caption-kicker">Dokumentasi Resmi</span>
+                <span id="heroGroupCaption">Keluarga Besar UKM Pencak Silat Universitas Semarang (USM)</span>
+              </div>
+              <span class="badge-pill hero-caption-badge">Juara Umum Surabaya • Kendal • Semarang</span>
+            </figcaption>
+          </div>
+        </figure>
+
+        <!-- Baris Statistik Count-Up (4 Kolom Bento Luxury) -->
+        <div class="stats-grid" id="statsGrid">
+          <!-- Diisi otomatis dari data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. PROFIL UKM (BENTO GRID)
+         ==================================================================== -->
+    <section class="section section-offwhite" id="profil">
+      <div class="container">
+        <div class="section-head gs-reveal">
+          <div>
+            <span class="section-eyebrow">TENTANG KAMI</span>
+            <h2 class="section-title">Profil UKM Pencak Silat USM</h2>
+          </div>
+        </div>
+
+        <div class="profile-bento">
+          <!-- Blok Deskripsi Singkat (2 Paragraf) + 3 Poin Ringkas Identitas -->
+          <article class="bento-card bento-profile-desc gs-reveal">
+            <div>
+              <span class="card-kicker">IDENTITAS ORGANISASI</span>
+              <h3 class="card-heading">Satu Matras, Satu Kebanggaan Almamater.</h3>
+              <div class="card-paragraphs" id="profileParagraphs"></div>
+            </div>
+            <div class="identity-highlights-grid" id="identityHighlightsGrid" aria-label="Ringkasan singkat UKM">
+              <!-- Diisi otomatis dari data.js -->
+            </div>
+          </article>
+
+          <!-- Blok Foto Latihan -->
+          <figure class="bento-card bento-profile-photo gs-reveal">
+            <div class="photo-frame aspect-training">
+              <img
+                src="assets/photos/foto-latihan.jpg"
+                alt="Latihan UKM Pencak Silat Universitas Semarang"
+                id="profileTrainingPhoto"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="photo-small-caption" id="profileTrainingCaption"></figcaption>
+          </figure>
+
+          <!-- Blok Visi & Misi (Accordion bila > 4 poin misi) -->
+          <article class="bento-card gs-reveal">
+            <span class="card-kicker">ARAH &amp; TUJUAN</span>
+            <h3 class="card-subheading">Visi &amp; Misi</h3>
+            <div class="info-pair-block">
+              <span class="field-label">Visi</span>
+              <p class="field-value" id="profileVision"></p>
+            </div>
+            <div class="info-pair-block" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
+              <span class="field-label">Misi</span>
+              <ul class="dot-list missions-list" id="profileMissions"></ul>
+            </div>
+          </article>
+
+          <!-- Blok Jadwal & Lokasi Latihan + Live Countdown + Aksi Maps & WhatsApp -->
+          <article class="bento-card gs-reveal">
+            <span class="card-kicker">INFORMASI LATIHAN</span>
+            <h3 class="card-subheading">Jadwal &amp; Lokasi Latihan</h3>
+            <div class="info-pair-block">
+              <span class="field-label">Jadwal Latihan Rutin</span>
+              <p class="field-value" id="profileSchedule"></p>
+            </div>
+            <div class="info-pair-block">
+              <span class="field-label">Lokasi Tempat Latihan</span>
+              <p class="field-value" id="profileLocation"></p>
+            </div>
+            <div class="live-training-countdown" id="liveTrainingCountdown">
+              <div class="countdown-head">
+                <span class="chapter-pulse-dot"></span>
+                <span class="countdown-label" id="countdownStatusLabel">Sesi latihan berikut</span>
+              </div>
+              <div class="countdown-submeta" id="countdownSessionSub"></div>
+              <div class="countdown-Boxes" id="trainingCountdownBoxes">
+                <div class="cd-box"><span id="cdDays">00</span><small>HARI</small></div>
+                <div class="cd-box"><span id="cdHours">00</span><small>JAM</small></div>
+                <div class="cd-box"><span id="cdMins">00</span><small>MENIT</small></div>
+                <div class="cd-box"><span id="cdSecs">00</span><small>DETIK</small></div>
+              </div>
+              <div class="countdown-live-banner" id="countdownLiveBanner" hidden>
+                Sesi latihan sedang berlangsung di Auditorium USM
+              </div>
+            </div>
+
+            <!-- Tombol Aksi Jadwal: Buka di Google Maps & Ingatkan via WhatsApp -->
+            <div class="schedule-actions-row">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Auditorium+Universitas+Semarang+USM"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-sm schedule-action-btn"
+                id="btnOpenMaps"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Buka di Google Maps</span>
+              </a>
+              <a
+                href="https://wa.me/6289680755567?text=Halo%20Kak%20Sofia,%20tolong%20ingatkan%20saya%20jadwal%20latihan%20rutin%20UKM%20Pencak%20Silat%20USM%20di%20Auditorium%20USM."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-red btn-sm schedule-action-btn"
+                id="btnRemindWa"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.32-1.66a11.88 11.88 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                </svg>
+                <span>Ingatkan via WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. PERGURUAN NAUNGAN (GRID LOGO SEMUA PERGURUAN)
+         ==================================================================== -->
+    <section class="section" id="perguruan">
+      <div class="container">
+        <div class="section-head section-head-split gs-reveal">
+          <div class="section-head-left">
+            <div>
+              <span class="section-eyebrow">NAUNGAN IPSI</span>
+              <h2 class="section-title" id="perguruanSectionTitle">Satu Wadah dalam Satu Logo yaitu IPSI</h2>
+            </div>
+          </div>
+          <p class="section-lead-note" id="perguruanSectionDesc"></p>
+        </div>
+
+        <div class="perguruan-grid" id="perguruanGrid">
+          <!-- Diisi otomatis dari UKM_DATA.perguruan di data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. SECTION 3D: PENDEKAR IPSI (INTERACTIVE 3D PARALLAX & AURA STAGE)
+         ==================================================================== -->
+    <section class="section section-offwhite" id="pendekar-3d">
+      <div class="container">
+        <div class="section-head section-head-split gs-reveal">
+          <div class="section-head-left">
+            <div>
+              <span class="section-eyebrow">INTERAKTIF 3D</span>
+              <h2 class="section-title">Seragam &amp; Identitas Pendekar IPSI</h2>
+            </div>
+          </div>
+          <div class="viewer-controls-top" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnResetPendekarView" style="display: none;">
+              Tampilan Penuh
+            </button>
+            <button type="button" class="btn btn-outline btn-sm btn-toggle-3d" id="btnToggleRotate" aria-pressed="true">
+              <svg class="toggle-3d-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+              <span class="toggle-3d-label">Animasi 3D: On</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="viewer-bento-card gs-reveal">
+          <!-- Stage Studio Realistis Karakter 3D Pendekar IPSI -->
+          <div class="viewer-stage-col pendekar-stage-interactive" id="pendekarInteractiveStage">
+            <!-- Pencahayaan Studio Halus & Lantai Gelanggang Realistis -->
+            <div class="pendekar-backdrop-aura" id="pendekarBackdropAura" aria-hidden="true">
+              <div class="pendekar-studio-keylight" id="pendekarStudioLight"></div>
+              <div class="pendekar-studio-floor-horizon"></div>
+            </div>
+
+            <!-- Kamera Studio (Smooth Dolly Zoom & Natural 3D Perspective) -->
+            <div class="pendekar-camera-rig" id="pendekarCameraRig">
+              <div class="pendekar-tilt-plane" id="pendekarTiltPlane">
+                <div class="pendekar-float-body" id="pendekarFloatBody">
+                  <!-- Bayangan Pijakan Kaki Realistis di Atas Lantai Studio -->
+                  <div class="pendekar-floor-pedestal" aria-hidden="true">
+                    <div class="studio-matras-disc"></div>
+                    <div class="studio-cast-shadow" id="pendekarCastShadow"></div>
+                    <div class="foot-contact-shadow foot-left"></div>
+                    <div class="foot-contact-shadow foot-right"></div>
+                  </div>
+
+                  <!-- Gambar Karakter 3D Pendekar IPSI (Berdiri Tegak Realistis) -->
+                  <div class="pendekar-character-frame">
+                    <img
+                      src="assets/photos/pendekar-ipsi.png"
+                      alt="Karakter 3D Pendekar Seragam IPSI Lengkap"
+                      class="pendekar-character-img"
+                      id="pendekarCharacterImg"
+                    />
+
+                    <!-- 4 Titik Hotspot Interaktif Berdenyut (Lambang, Baju, Sabuk, Sikap Siaga) -->
+                    <div class="pendekar-hotspots-layer" id="pendekarHotspotsLayer" aria-label="Titik interaktif atribut seragam IPSI">
+                      <!-- Diisi otomatis dari UKM_DATA.model3D.hotspots -->
+                    </div>
+
+                    <!-- Titik Anotasi Studio Minimalis & Kartu Penjelasan -->
+                    <div class="pendekar-focus-reticle" id="pendekarFocusReticle" aria-hidden="true">
+                      <span class="reticle-dot-core"></span>
+                      <span class="reticle-dot-pulse"></span>
+                      <span class="reticle-label" id="pendekarReticleLabel">Lambang IPSI</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar Info di Bawah Stage -->
+            <div class="pendekar-stage-hud">
+              <div class="hud-badge-pill">
+                <span class="chapter-pulse-dot"></span>
+                <span id="modelFallbackTitle">Pendekar IPSI • UKM Pencak Silat USM</span>
+              </div>
+              <p class="hud-subtext" id="modelFallbackSubtitle">
+                Gerakkan kursor untuk melihat perspektif pencahayaan studio, atau klik atribut di samping untuk fokus detail.
+              </p>
+            </div>
+          </div>
+
+          <!-- Kolom Keterangan Detail Atribut Seragam -->
+          <div class="viewer-info-col">
+            <span class="card-kicker">ANOTASI SERAGAM STANDAR IPSI</span>
+            <h3 class="card-heading">Atribut Resmi Pesilat</h3>
+            <p class="viewer-help-text">
+              Klik salah satu kartu atribut di bawah untuk memperbesar sorotan kamera pada bagian seragam pencak silat IPSI.
+            </p>
+            <div class="hotspot-cards-list" id="hotspotCardsList">
+              <!-- Diisi otomatis dari UKM_DATA.model3D.hotspots -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. PRESTASI (SOROTAN 3 JUARA UMUM & ATLET UNGGULAN ANZALINA)
+         ==================================================================== -->
+    <section class="section" id="prestasi">
+      <div class="container">
+        <div class="section-head gs-reveal">
+          <div>
+            <span class="section-eyebrow">REKOR &amp; KEBANGGAAN</span>
+            <h2 class="section-title">Prestasi UKM &amp; Atlet Unggulan</h2>
+          </div>
+        </div>
+
+        <!-- 6a. Sorotan "Juara Umum": Surabaya, Kendal, Semarang -->
+        <div class="champions-grid" id="championsGrid">
+          <!-- Diisi dari data.js -->
+        </div>
+
+        <!-- 6b. Judul Sub-Bagian Atlet Berprestasi USM -->
+        <div class="section-head section-head-split gs-reveal" style="margin-top: 48px; margin-bottom: 24px;">
+          <div>
+            <span class="section-eyebrow">SKUAD KEJUARAAN</span>
+            <h3 class="section-title" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">Atlet Berprestasi USM</h3>
+          </div>
+          <p class="section-lead-note" style="margin: 0;">
+            Klik kartu profil atlet untuk melihat daftar lengkap seluruh raihan juara.
+          </p>
+        </div>
+
+        <div class="athletes-stack" id="athletesStack">
+          <!-- Diisi dari data.js -->
+        </div>
+
+        <!-- Modal Pop-Up Daftar Lengkap Semua Juara Atlet -->
+        <div class="athlete-modal-backdrop" id="athleteModalBackdrop" aria-hidden="true">
+          <div class="athlete-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="athleteModalName">
+            <button type="button" class="athlete-modal-close" id="athleteModalCloseBtn" aria-label="Tutup daftar juara">
+              &times;
+            </button>
+            <div class="athlete-modal-header">
+              <div class="athlete-modal-photo">
+                <img src="assets/photos/placeholder-atlet.svg" alt="" id="athleteModalPhoto" />
+              </div>
+              <div class="athlete-modal-bio">
+                <span class="card-kicker" style="margin-bottom: 4px;">PROFIL &amp; REKOR ATLET USM</span>
+                <h3 class="athlete-modal-name" id="athleteModalName">Nama Atlet</h3>
+                <div class="athlete-modal-meta">
+                  <div class="modal-meta-box">
+                    <span class="field-label">Kelas / Kategori</span>
+                    <strong class="athlete-stat-red" id="athleteModalClass">-</strong>
+                  </div>
+                  <div class="modal-meta-box">
+                    <span class="field-label">Total Kemenangan</span>
+                    <strong class="athlete-stat-red" id="athleteModalWins">-</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="athlete-modal-body">
+              <div class="athlete-modal-list-head">
+                <span class="field-label" style="margin: 0;">Daftar Lengkap Semua Juara &amp; Prestasi</span>
+                <span class="badge-pill badge-cream" id="athleteModalCountBadge">0 Prestasi</span>
+              </div>
+              <ol class="athlete-modal-titles-list" id="athleteModalTitlesList"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. TIM PENGURUS (KETUA & WAKIL MENONJOL + SEKRETARIS & BENDAHARA)
+         ==================================================================== -->
+    <section class="section section-offwhite" id="tim">
+      <div class="container">
+        <div class="section-head section-head-split gs-reveal">
+          <div class="section-head-left">
+            <div>
+              <span class="section-eyebrow">STRUKTUR ORGANISASI</span>
+              <h2 class="section-title">Tim Pengurus UKM</h2>
+            </div>
+          </div>
+          <span class="badge-pill badge-cream" id="teamPeriodBadge">Periode 2025–2026</span>
+        </div>
+
+        <!-- Ketua Umum & Wakil Ketua -->
+        <div class="leaders-bento" id="leadersBento">
+          <!-- Diisi dari data.js -->
+        </div>
+
+        <!-- Sekretaris & Bendahara (+ Divisi Lain) -->
+        <div class="board-bento" id="boardBento">
+          <!-- Diisi dari data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. JEJAK TANDING (MARQUEE KOTA + TIMELINE VERTIKAL)
+         ==================================================================== -->
+    <section class="section" id="tanding">
+      <div class="marquee-bar" aria-label="Kota Kejuaraan UKM Pencak Silat USM">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+
+      <div class="container">
+        <div class="section-head gs-reveal">
+          <div>
+            <span class="section-eyebrow">RIWAYAT KOMPETISI</span>
+            <h2 class="section-title">Jejak Tanding Kontingen</h2>
+          </div>
+        </div>
+
+        <div class="timeline-vertical" id="timelineVertical">
+          <!-- Diisi dari data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. AGENDA & PROGRAM KERJA UKM PENCAK SILAT
+         ==================================================================== -->
+    <section class="section section-offwhite" id="agenda">
+      <div class="container">
+        <div class="section-head gs-reveal">
+          <div>
+            <span class="section-eyebrow">PROGRAM KERJA</span>
+            <h2 class="section-title">Proker UKM Pencak Silat</h2>
+          </div>
+        </div>
+
+        <div class="agenda-grid" id="agendaGrid">
+          <!-- Diisi dari data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9b. TESTIMONI ANGGOTA (OPSIONAL — OTOMATIS SEMBUNYI BILA KOSONG/PLACEHOLDER)
+         ==================================================================== -->
+    <section class="section" id="testimoni" hidden>
+      <div class="container">
+        <div class="section-head gs-reveal">
+          <div>
+            <span class="section-eyebrow">SUARA ANGGOTA</span>
+            <h2 class="section-title">Kata Mereka tentang UKM Silat USM</h2>
+          </div>
+        </div>
+
+        <div class="testimonials-grid" id="testimonialsGrid">
+          <!-- Diisi otomatis dari UKM_DATA.testimonials bila sudah diisi -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9c. FAQ (PERTANYAAN YANG SERING DIAJUKAN)
+         ==================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head section-head-split gs-reveal">
+          <div class="section-head-left">
+            <div>
+              <span class="section-eyebrow">PERTANYAAN UMUM</span>
+              <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+            </div>
+          </div>
+          <p class="section-lead-note">
+            Informasi singkat seputar pendaftaran, jadwal latihan, dan keanggotaan lintas perguruan di UKM Pencak Silat USM.
+          </p>
+        </div>
+
+        <div class="faq-accordion" id="faqAccordion">
+          <!-- Diisi otomatis dari UKM_DATA.faq di data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. CTA AKHIR (BLOK MERAH, TEKS PUTIH)
+         ==================================================================== -->
+    <section class="section-cta" id="cta-akhir">
+      <div class="container">
+        <div class="cta-red-card gs-reveal">
+          <div>
+            <span class="cta-kicker">UKM PENCAK SILAT UNIVERSITAS SEMARANG (USM)</span>
+            <h2 class="cta-heading" id="ctaHeading">Siap jadi bagian dari kami?</h2>
+            <p class="cta-subtext" id="ctaSubtext"></p>
+          </div>
+          <div>
+            <a href="#" class="btn btn-white" id="ctaButton">Daftar Anggota Baru</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       12. FOOTER
+       ==================================================================== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#hero" class="nav-brand">
+            <img src="assets/logos/ukm-usm.png" alt="Logo UKM Pencak Silat USM" class="nav-logo" id="footerLogo" width="40" height="40" loading="lazy" />
+            <div class="nav-brand-text">
+              <span class="nav-ukm-name" id="footerUkmName">UKM Pencak Silat</span>
+              <span class="nav-univ-name" id="footerUnivName">Universitas Semarang (USM)</span>
+            </div>
+          </a>
+          <div class="footer-info-item">
+            <span class="field-label">Alamat Sekretariat</span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Auditorium+Universitas+Semarang+USM"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-icon-link"
+              id="footerAddressLink"
+            >
+              <svg class="footer-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span id="footerAddress"></span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-label">Jadwal Latihan</span>
+          <div class="footer-icon-row">
+            <svg class="footer-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <p class="field-value" id="footerSchedule"></p>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-label">Kontak &amp; Sosial Media</span>
+          <ul class="footer-socials" id="footerSocials"></ul>
+        </div>
+      </div>
+
+      <!-- Baris Tautan Cepat ke Setiap Section -->
+      <nav class="footer-quick-nav" aria-label="Tautan cepat bagian halaman">
+        <span class="footer-quick-label">Navigasi Cepat:</span>
+        <div class="footer-quick-links">
+          <a href="#profil">Profil</a>
+          <a href="#perguruan">Perguruan</a>
+          <a href="#prestasi">Prestasi</a>
+          <a href="#tim">Tim</a>
+          <a href="#tanding">Tanding</a>
+          <a href="#agenda">Agenda</a>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span id="footerCopyright"></span>
+        <a href="#hero" class="back-top-link">Kembali ke atas &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Kecil Detail Perguruan Naungan (Esc, klik luar, tombol tutup, focus trap) -->
+  <div
+    class="perguruan-modal-backdrop"
+    id="perguruanModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="perguruanModalTitle"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="perguruan-modal-card" id="perguruanModalCard" tabindex="-1">
+      <button
+        type="button"
+        class="perguruan-modal-close"
+        id="perguruanModalCloseBtn"
+        aria-label="Tutup informasi perguruan"
+      >
+        &times;
+      </button>
+      <div class="perguruan-modal-logo" id="perguruanModalLogo"></div>
+      <span class="card-kicker perguruan-modal-kicker">PERGURUAN NAUNGAN IPSI • USM</span>
+      <h3 class="perguruan-modal-title" id="perguruanModalTitle"></h3>
+      <p class="perguruan-modal-desc" id="perguruanModalDesc"></p>
+      <div class="perguruan-modal-actions">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-red btn-sm perguruan-modal-contact"
+          id="perguruanModalContactBtn"
+        >
+          Hubungi via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol WhatsApp Mengambang di Pojok Kanan Bawah -->
+  <a
+    href="https://wa.me/6289680755567?text=Halo%20Kak%20Sofia,%20saya%20ingin%20bergabung%20dengan%20UKM%20Pencak%20Silat%20Universitas%20Semarang%20(USM)."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa-btn"
+    id="floatingWaBtn"
+    aria-label="Daftar atau hubungi UKM Pencak Silat USM via WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.32-1.66a11.88 11.88 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+  </a>
+
+  <!-- GSAP & ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Data & Script Utama -->
+  <script src="data.js?v=20261130"></script>
+  <script src="script.js?v=20261130"></script>
+</body>
+</html>

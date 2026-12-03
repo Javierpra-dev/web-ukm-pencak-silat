@@ -1,0 +1,17 @@
+# Folder editor & konfigurasi lokal
+.vscode/
+.idea/
+
+# Dependencies & log
+node_modules/
+*.log
+npm-debug.log*
+
+# File rahasia / environment lokal (jangan pernah di-push ke publik)
+.env
+.env.*
+
+# File sistem OS
+.DS_Store
+Thumbs.db
+

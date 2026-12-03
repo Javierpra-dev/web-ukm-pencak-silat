@@ -1,0 +1,9 @@
+{
+  "name": "ukm-pencak-silat-usm-web",
+  "version": "1.0.0",
+  "description": "Website Resmi UKM Pencak Silat Universitas Semarang (USM)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

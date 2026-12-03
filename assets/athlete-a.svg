@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#EAE8E0"/>
+  <circle cx="400" cy="390" r="180" fill="#DFDCD2"/>
+  <circle cx="400" cy="390" r="135" stroke="#D7263D" stroke-width="2" stroke-opacity="0.35"/>
+  <!-- Clean Portrait Silhouette -->
+  <circle cx="400" cy="335" r="78" fill="#8A867A"/>
+  <path d="M210 820C222 615 292 515 400 515C508 515 578 615 590 820Z" fill="#8A867A"/>
+  <!-- V-Neck Silat Collar & Red Belt Accent -->
+  <path d="M342 518L400 630L458 518" stroke="#EAE8E0" stroke-width="6"/>
+  <circle cx="400" cy="672" r="22" fill="#D7263D"/>
+  <rect x="210" y="875" width="380" height="46" rx="23" fill="#FFFFFF" stroke="#D5D2C8"/>
+  <text x="400" y="904" text-anchor="middle" fill="#6B6B6B" font-family="sans-serif" font-size="15" font-weight="600" letter-spacing="2">PLACEHOLDER FOTO ATLET</text>
+</svg>

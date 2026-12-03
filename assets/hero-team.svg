@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#EAE8E0"/>
+  <!-- Soft Architectural Grid & Dojo Mat Lines -->
+  <line x1="0" y1="640" x2="1600" y2="640" stroke="#D5D2C8" stroke-width="2"/>
+  <line x1="800" y1="0" x2="800" y2="900" stroke="#DFDCD2" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <circle cx="800" cy="410" r="250" fill="#E0DDD3"/>
+  <circle cx="800" cy="410" r="185" stroke="#D7263D" stroke-width="2" stroke-opacity="0.35"/>
+
+  <!-- Clean Minimalist Group Silhouettes (Soft Grey & Charcoal) -->
+  <!-- Back Row -->
+  <g fill="#C4C0B5">
+    <circle cx="380" cy="360" r="34"/>
+    <rect x="330" y="408" width="100" height="232" rx="36"/>
+    <circle cx="515" cy="340" r="36"/>
+    <rect x="462" y="390" width="106" height="250" rx="38"/>
+    <circle cx="655" cy="325" r="38"/>
+    <rect x="600" y="378" width="110" height="262" rx="40"/>
+    <circle cx="945" cy="325" r="38"/>
+    <rect x="890" y="378" width="110" height="262" rx="40"/>
+    <circle cx="1085" cy="340" r="36"/>
+    <rect x="1032" y="390" width="106" height="250" rx="38"/>
+    <circle cx="1220" cy="360" r="34"/>
+    <rect x="1170" y="408" width="100" height="232" rx="36"/>
+  </g>
+
+  <!-- Front Row Team Silhouettes -->
+  <g fill="#9E9A8E">
+    <circle cx="450" cy="405" r="38"/>
+    <path d="M385 640C385 520 410 460 450 460C490 460 515 520 515 640Z"/>
+
+    <circle cx="620" cy="385" r="42"/>
+    <path d="M545 640C545 505 575 442 620 442C665 442 695 505 695 640Z"/>
+
+    <!-- Center Athlete Silhouette -->
+    <circle cx="800" cy="365" r="46" fill="#7A766B"/>
+    <path d="M715 640C715 495 750 426 800 426C850 426 885 495 885 640Z" fill="#7A766B"/>
+    <!-- Red Silat Belt Accent -->
+    <rect x="738" y="555" width="124" height="14" rx="7" fill="#D7263D"/>
+
+    <circle cx="980" cy="385" r="42"/>
+    <path d="M905 640C905 505 935 442 980 442C1025 442 1055 505 1055 640Z"/>
+
+    <circle cx="1150" cy="405" r="38"/>
+    <path d="M1085 640C1085 520 1110 460 1150 460C1190 460 1215 520 1215 640Z"/>
+  </g>
+
+  <!-- Placeholder Caption Pill -->
+  <rect x="590" y="715" width="420" height="48" rx="24" fill="#FFFFFF" stroke="#D5D2C8"/>
+  <text x="800" y="745" text-anchor="middle" fill="#6B6B6B" font-family="sans-serif" font-size="16" font-weight="600" letter-spacing="2">PLACEHOLDER FOTO BERSAMA UKM</text>
+</svg>

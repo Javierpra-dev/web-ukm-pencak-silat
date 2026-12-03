@@ -1,0 +1,7 @@
+/server.js          /404.html  404!
+/package.json       /404.html  404!
+/package-lock.json  /404.html  404!
+/vercel.json        /404.html  404!
+/.vscode/*          /404.html  404!
+/.git/*             /404.html  404!
+

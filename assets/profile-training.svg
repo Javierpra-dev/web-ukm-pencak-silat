@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <rect width="900" height="900" fill="#EAE8E0"/>
+  <circle cx="450" cy="420" r="210" fill="#DEDBD0"/>
+  <circle cx="450" cy="420" r="155" stroke="#D7263D" stroke-width="2" stroke-opacity="0.3"/>
+  <!-- Minimalist Silat Stance Silhouette -->
+  <circle cx="450" cy="275" r="44" fill="#8C887C"/>
+  <path d="M275 375L385 348L450 345L535 315L625 270L640 296L545 360L498 398L512 525L615 675L578 702L468 570L430 530L365 605L302 725L265 708L330 568L392 492L396 395L285 406Z" fill="#8C887C"/>
+  <rect x="394" y="485" width="112" height="14" rx="7" fill="#D7263D"/>
+  <rect x="260" y="775" width="380" height="44" rx="22" fill="#FFFFFF" stroke="#D5D2C8"/>
+  <text x="450" y="803" text-anchor="middle" fill="#6B6B6B" font-family="sans-serif" font-size="15" font-weight="600" letter-spacing="2">PLACEHOLDER FOTO LATIHAN</text>
+</svg>

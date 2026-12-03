@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#EAE8E0"/>
+  <circle cx="400" cy="380" r="175" fill="#DFDCD2"/>
+  <circle cx="400" cy="335" r="76" fill="#8A867A"/>
+  <path d="M215 820C228 620 295 520 400 520C505 520 572 620 585 820Z" fill="#8A867A"/>
+  <rect x="210" y="875" width="380" height="44" rx="22" fill="#FFFFFF" stroke="#D5D2C8"/>
+  <text x="400" y="903" text-anchor="middle" fill="#6B6B6B" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="2">PLACEHOLDER FOTO PENDIRI</text>
+</svg>
