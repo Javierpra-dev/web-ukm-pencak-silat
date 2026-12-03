@@ -5690,18 +5690,28 @@ footer {
   }
 }
 
-/* ============================================================================
-   16. VERSI MOBILE MINIMALIS MIRIP DESKTOP (HANYA <= 640px — DESKTOP TETAP)
-   ============================================================================ */
+/* Jarak scroll anchor agar judul section tidak tertutup navbar sticky */
 section[id],
 footer[id] {
   scroll-margin-top: 84px;
 }
 
+/* Hormati prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* MOBILE v3 */
 @media (max-width: 640px) {
-  /* A. Skala dasar proporsional seperti desktop yang diperkecil */
+  /* 1. SKALA DASAR (1rem = 13px, mempertahankan tema terang/gelap, serif, border emas & bayangan desktop) */
   html {
-    font-size: 14px;
+    font-size: 13px;
     overflow-x: hidden;
   }
 
@@ -5709,56 +5719,203 @@ footer[id] {
     overflow-x: hidden;
   }
 
-  section[id],
-  footer[id] {
+  body section[id],
+  body footer[id] {
     scroll-margin-top: 58px;
   }
 
-  img {
+  body img {
     max-width: 100%;
   }
 
-  /* C. HEADER: Tinggi maks 52px, satu baris rapi (logo, nama, toggle, Gabung, hamburger) */
-  .navbar {
+  body .container {
+    padding: 0 14px;
+  }
+
+  body .section {
+    padding: 26px 0;
+  }
+
+  body .section-head {
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+
+  body .section-cta {
+    padding: 22px 0 26px;
+  }
+
+  body .hero {
+    padding: 14px 0 26px;
+  }
+
+  body .hero-split {
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  body .profile-bento,
+  body .athletes-stack,
+  body .leaders-bento,
+  body .board-bento,
+  body .agenda-grid,
+  body .faq-accordion,
+  body .testimonials-grid,
+  body .hotspot-cards-list {
+    gap: 10px;
+  }
+
+  /* Tipografi & Tombol Dasar */
+  body .hero-headline {
+    text-align: left;
+    font-size: clamp(1.5rem, 6.5vw, 1.9rem);
+    line-height: 1.15;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  body .section-title {
+    font-size: clamp(1.2rem, 5vw, 1.5rem);
+    line-height: 1.18;
+  }
+
+  body .card-heading,
+  body .card-subheading,
+  body .agenda-card-title,
+  body .cta-heading {
+    font-size: 1.15rem;
+    line-height: 1.24;
+    margin-bottom: 6px;
+  }
+
+  body .hero-subtext,
+  body .hero-cta-note,
+  body .section-lead-note,
+  body .card-paragraphs p,
+  body .field-value,
+  body .dot-list li,
+  body .viewer-help-text,
+  body .agenda-card-desc,
+  body .testimonial-quote,
+  body .cta-subtext,
+  body .photo-small-caption,
+  body .perguruan-modal-desc {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  body .hero-subtext {
+    margin-bottom: 12px;
+  }
+
+  body .hero-cta-note {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+
+  body .section-eyebrow,
+  body .card-kicker,
+  body .field-label,
+  body .caption-kicker,
+  body .cta-kicker,
+  body .identity-chip-label,
+  body .footer-quick-label,
+  body .spotlight-kicker,
+  body .badge-pill,
+  body .champion-rank-chip,
+  body .champion-year-chip,
+  body .perguruan-card-hint,
+  body .cd-box small {
+    font-size: 0.77rem;
+    line-height: 1.25;
+  }
+
+  body .badge-pill {
+    padding: 3px 8px;
+  }
+
+  body .luxury-eyebrow-wrap {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  body .luxury-gold-divider {
+    margin-bottom: 10px;
+  }
+
+  body .btn:not(.athlete-modal-share-btn) {
+    height: auto;
+    min-height: 34px;
+    max-height: 36px;
+    padding: 8px 14px;
+    font-size: 0.923rem;
+    line-height: 1.15;
+  }
+
+  body .btn-sm:not(.athlete-modal-share-btn) {
+    min-height: 34px;
+    max-height: 36px;
+    padding: 7px 12px;
+    font-size: 0.923rem;
+  }
+
+  body .hero-cta-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  body .hero-cta-group .btn {
+    width: 100%;
+    padding: 8px 10px;
+  }
+
+  /* 2. HEADER: Tinggi 52px satu baris + Panel hamburger turun halus */
+  body .navbar {
+    height: 52px;
     max-height: 52px;
   }
 
-  .nav-inner {
-    height: 50px;
+  body .nav-inner {
+    height: 52px;
     max-height: 52px;
     gap: 6px;
   }
 
-  .nav-brand {
+  body .nav-brand {
     gap: 7px;
     min-width: 0;
     flex: 1 1 auto;
   }
 
-  .nav-logo {
+  body .nav-logo {
     width: 28px;
     height: 28px;
     padding: 1px;
   }
 
-  .nav-ukm-name {
-    font-size: 0.9rem;
+  body .nav-ukm-name {
+    font-size: 0.96rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .nav-univ-name,
-  .theme-toggle-label {
+  body .nav-univ-name,
+  body .theme-toggle-label {
     display: none;
   }
 
-  .nav-actions {
+  body .nav-actions {
     gap: 5px;
     flex-shrink: 0;
   }
 
-  .theme-toggle-btn {
+  body .theme-toggle-btn {
     width: 30px;
     height: 30px;
     min-height: 30px;
@@ -5767,241 +5924,126 @@ footer[id] {
     justify-content: center;
   }
 
-  .theme-toggle-btn svg {
+  body .theme-toggle-btn svg {
     width: 14px;
     height: 14px;
   }
 
-  .nav-cta-desktop {
+  body .nav-cta-desktop {
     padding: 4px 10px;
     min-height: 30px;
     max-height: 30px;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
   }
 
-  .hamburger {
+  body .hamburger {
     width: 30px;
     height: 30px;
     gap: 3.5px;
   }
 
-  .hamburger span {
+  body .hamburger span {
     width: 14px;
   }
 
-  /* B. JARAK: Padding horizontal 14px, vertikal section 28px, kartu 12px, gap 10px */
-  .container {
-    padding: 0 14px;
-  }
-
-  .section {
-    padding: 26px 0;
-  }
-
-  .section-head {
-    margin-bottom: 14px;
-    gap: 6px;
-  }
-
-  .section-cta {
-    padding: 24px 0 28px;
-  }
-
-  .hero {
-    padding: 16px 0 28px;
-  }
-
-  .hero-split {
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-
-  .profile-bento,
-  .champions-grid,
-  .athletes-stack,
-  .leaders-bento,
-  .board-bento,
-  .timeline-vertical,
-  .agenda-grid,
-  .faq-accordion,
-  .testimonials-grid,
-  .hotspot-cards-list {
-    gap: 10px;
-  }
-
-  /* A. TIPOGRAFI & TOMBOL PROPORSIONAL (mempertahankan gaya desktop) */
-  .hero-headline {
-    font-size: clamp(1.4rem, 6vw, 1.9rem);
-    line-height: 1.15;
-    margin-bottom: 8px;
-  }
-
-  .section-title {
-    font-size: clamp(1.2rem, 4.8vw, 1.5rem);
-    line-height: 1.18;
-  }
-
-  .card-heading,
-  .card-subheading,
-  .agenda-card-title,
-  .cta-heading,
-  .tl-item-card h3 {
-    font-size: 1.1rem !important;
-    line-height: 1.24;
-    margin-bottom: 6px;
-  }
-
-  .hero-subtext,
-  .hero-cta-note,
-  .section-lead-note,
-  .card-paragraphs p,
-  .field-value,
-  .dot-list li,
-  .viewer-help-text,
-  .hotspot-detail-text,
-  .tl-meta-bar,
-  .agenda-card-desc,
-  .faq-answer,
-  .testimonial-quote,
-  .cta-subtext,
-  .photo-small-caption,
-  .perguruan-modal-desc,
-  .footer-icon-link,
-  .footer-icon-row {
-    font-size: 0.93rem;
-    line-height: 1.5;
-  }
-
-  .hero-subtext {
-    margin-bottom: 12px;
-  }
-
-  .hero-cta-note {
-    margin-bottom: 4px;
-    font-size: 0.86rem;
-  }
-
-  .section-eyebrow,
-  .card-kicker,
-  .field-label,
-  .caption-kicker,
-  .cta-kicker,
-  .identity-chip-label,
-  .footer-quick-label,
-  .spotlight-kicker,
-  .badge-pill,
-  .champion-rank-chip,
-  .champion-year-chip,
-  .hotspot-zoom-chip,
-  .perguruan-card-hint,
-  .cd-box small {
-    font-size: 0.75rem;
-    line-height: 1.25;
-  }
-
-  .badge-pill {
-    padding: 3px 9px;
-  }
-
-  .luxury-eyebrow-wrap {
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .luxury-gold-divider {
-    margin-bottom: 10px;
-  }
-
-  .btn:not(.athlete-modal-share-btn) {
-    max-height: 36px;
-    min-height: 32px;
-    padding: 6px 12px;
-    font-size: 0.86rem;
-    line-height: 1.2;
-  }
-
-  .btn-sm:not(.athlete-modal-share-btn) {
-    max-height: 34px;
-    min-height: 30px;
-    padding: 5px 10px;
-    font-size: 0.82rem;
-  }
-
-  .hero-cta-group {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-
-  .hero-cta-group .btn {
+  body .nav-menu {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
     width: 100%;
-    padding: 6px 8px;
+    height: auto;
+    max-height: calc(100dvh - 52px);
+    border-left: none;
+    border-bottom: 1px solid var(--accent-gold-border);
+    border-radius: 0 0 16px 16px;
+    padding: 12px 16px 16px;
+    gap: 4px;
+    transform: translateY(-14px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 250ms ease-out, opacity 220ms ease-out;
   }
 
-  /* C. HERO: Diagram logo maks 70% lebar layar, foto dokumentasi maks 200px */
-  .orbit-stage {
-    width: 70vw;
-    max-width: 260px;
+  body .nav-menu.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body .nav-menu-mobile-head {
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+  }
+
+  body .nav-link {
+    padding: 8px 6px;
+    font-size: 1rem;
+  }
+
+  /* 3. HERO: Orbit maks 68% layar tengah, Foto maks 200px, Statistik 3 kolom kecil */
+  body .orbit-stage {
+    width: 68vw;
+    max-width: 256px;
     height: auto;
     aspect-ratio: 1 / 1;
     margin: 0 auto;
   }
 
-  .ipsi-center-node {
-    width: 70px;
-    height: 70px;
+  body .ipsi-center-node {
+    width: 68px;
+    height: 68px;
     padding: 5px;
   }
 
-  .ipsi-fallback-kicker {
-    font-size: 0.44rem;
+  body .ipsi-fallback-kicker {
+    font-size: 0.45rem;
     letter-spacing: 0.08em;
     line-height: 1.1;
   }
 
-  .ipsi-fallback-title {
+  body .ipsi-fallback-title {
     font-size: 1.05rem;
   }
 
-  .ipsi-fallback-rule {
+  body .ipsi-fallback-rule {
     width: 18px;
     margin: 2px 0;
   }
 
-  .ipsi-fallback-sub {
-    font-size: 0.44rem;
+  body .ipsi-fallback-sub {
+    font-size: 0.45rem;
     letter-spacing: 0.04em;
     line-height: 1.1;
   }
 
-  .perguruan-orbit-anchor {
-    width: 44px;
-    height: 44px;
-    margin-top: -22px;
-    margin-left: -22px;
+  body .perguruan-orbit-anchor {
+    width: 42px;
+    height: 42px;
+    margin-top: -21px;
+    margin-left: -21px;
   }
 
-  .orbit-live-spotlight {
+  body .orbit-live-spotlight {
     padding: 7px 10px;
     margin-top: 6px;
   }
 
-  .spotlight-name {
-    font-size: 0.92rem;
+  body .spotlight-name {
+    font-size: 0.96rem;
   }
 
-  .spotlight-nav-btn {
+  body .spotlight-nav-btn {
     width: 26px;
     height: 26px;
   }
 
-  .hero-group-card {
+  body .hero-group-card {
     padding: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
-  .photo-frame.aspect-hero-group {
+  body .photo-frame.aspect-hero-group {
     aspect-ratio: auto;
     display: flex;
     flex-direction: column;
@@ -6010,85 +6052,84 @@ footer[id] {
     border: 1px solid var(--card-border);
   }
 
-  .photo-frame.aspect-hero-group img {
+  body .photo-frame.aspect-hero-group img {
     width: 100%;
-    height: 190px;
+    height: 188px;
     max-height: 200px;
     object-fit: cover;
     object-position: center 45%;
   }
 
-  .hero-photo-scrim {
+  body .hero-photo-scrim {
     display: none;
   }
 
-  .hero-caption-overlay {
+  body .hero-caption-overlay {
     position: static;
-    padding: 10px 12px;
+    padding: 9px 12px;
     background-color: var(--card-surface);
     border-top: 1px solid var(--card-border);
-    gap: 6px;
+    gap: 5px;
   }
 
-  .hero-caption-overlay .caption-kicker {
+  body .hero-caption-overlay .caption-kicker {
     color: var(--accent-gold);
   }
 
-  .hero-caption-overlay #heroGroupCaption {
+  body .hero-caption-overlay #heroGroupCaption {
     color: var(--text-main);
-    font-size: 0.98rem;
+    font-size: 1rem;
     line-height: 1.25;
   }
 
-  .hero-caption-overlay .hero-caption-badge {
+  body .hero-caption-overlay .hero-caption-badge {
     background-color: var(--card-bg);
     color: var(--text-main);
     border-color: var(--accent-gold-border);
-    font-size: 0.75rem;
-    padding: 3px 9px;
+    font-size: 0.77rem;
+    padding: 3px 8px;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 
-  /* C. STATISTIK HERO: 3 kolom kecil sejajar */
-  .stats-grid {
+  body .stats-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
 
-  .stat-bento-card {
+  body .stat-bento-card {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 10px 6px;
+    padding: 9px 6px;
     gap: 3px;
   }
 
-  .stat-icon-badge {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
+  body .stat-icon-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
     margin-bottom: 1px;
   }
 
-  .stat-icon-badge svg {
+  body .stat-icon-badge svg {
     width: 13px;
     height: 13px;
   }
 
-  .stat-number {
-    font-size: 0.98rem;
+  body .stat-number {
+    font-size: 1rem;
     line-height: 1.15;
   }
 
-  .stat-title {
-    font-size: 0.74rem;
+  body .stat-title {
+    font-size: 0.77rem;
     line-height: 1.2;
   }
 
-  .stat-note {
-    font-size: 0.7rem;
+  body .stat-note {
+    font-size: 0.74rem;
     line-height: 1.25;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -6096,99 +6137,94 @@ footer[id] {
     overflow: hidden;
   }
 
-  /* Padding umum kartu 12px (Agenda & CTA 14px) */
-  .bento-card,
-  .testimonial-card,
-  .viewer-info-col,
-  .live-training-countdown {
+  /* Kartu Umum Profil & Jadwal */
+  body .bento-card,
+  body .testimonial-card,
+  body .viewer-info-col,
+  body .live-training-countdown {
     padding: 12px;
   }
 
-  .agenda-bento-card,
-  .cta-red-card {
-    padding: 14px;
-    gap: 12px;
+  body .bento-profile-desc {
+    gap: 10px;
   }
 
-  .bento-profile-desc {
-    gap: 12px;
-  }
-
-  .identity-highlights-grid {
+  body .identity-highlights-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-top: 10px;
     gap: 6px;
   }
 
-  .identity-chip-item {
+  body .identity-chip-item {
     flex-direction: column;
     align-items: flex-start;
     padding: 8px;
-    gap: 5px;
+    gap: 4px;
   }
 
-  .identity-chip-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
+  body .identity-chip-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
   }
 
-  .identity-chip-icon svg {
-    width: 13px;
-    height: 13px;
+  body .identity-chip-icon svg {
+    width: 12px;
+    height: 12px;
   }
 
-  .identity-chip-value {
-    font-size: 0.82rem;
+  body .identity-chip-value {
+    font-size: 0.85rem;
     line-height: 1.2;
   }
 
-  .info-pair-block {
+  body .info-pair-block {
     margin-bottom: 8px;
     padding-bottom: 8px;
   }
 
-  .missions-list {
+  body .missions-list {
     gap: 6px;
   }
 
-  .photo-frame.aspect-training {
-    max-height: 195px;
+  body .photo-frame.aspect-training {
+    max-height: 190px;
   }
 
-  .cd-box {
+  body .cd-box {
     padding: 6px 3px;
   }
 
-  .cd-box span {
-    font-size: 1.2rem;
+  body .cd-box span {
+    font-size: 1.25rem;
   }
 
-  .schedule-actions-row {
+  body .schedule-actions-row {
     gap: 8px;
     margin-top: 10px;
   }
 
-  /* C. GRID LOGO PERGURUAN: 3 kolom, logo 48px (baris terakhir rata tengah) */
-  .perguruan-grid {
+  /* 4e. GRID LOGO PERGURUAN: 3 kolom, logo 44px, baris terakhir rata tengah */
+  body .perguruan-grid {
     gap: 8px;
+    justify-content: center;
   }
 
-  .perguruan-card {
+  body .perguruan-card {
     flex: 0 1 calc(33.333% - 6px);
     min-width: 0;
     padding: 10px 6px;
     gap: 6px;
   }
 
-  .perguruan-card-logo {
-    width: 48px;
-    height: 48px;
+  body .perguruan-card-logo {
+    width: 44px;
+    height: 44px;
     padding: 5px;
   }
 
-  .perguruan-card-name {
-    font-size: 0.82rem;
+  body .perguruan-card-name {
+    font-size: 0.88rem;
     line-height: 1.2;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -6196,26 +6232,22 @@ footer[id] {
     overflow: hidden;
   }
 
-  .perguruan-card-hint {
-    font-size: 0.72rem;
-  }
-
-  /* D. SERAGAM 3D: Transisi 500ms ease-in-out, tinggi tetap (aspect-ratio), touch-action, tanpa loncatan */
-  .viewer-controls-top {
-    flex-wrap: nowrap !important;
-    gap: 6px !important;
+  /* 4f. SERAGAM 3D: Aspect-ratio tetap, transisi halus 500ms, kartu atribut judul 13px & desc 11px maks 2 baris */
+  body .viewer-controls-top {
+    flex-wrap: nowrap;
+    gap: 6px;
     min-height: 34px;
   }
 
-  .pendekar-stage-interactive,
-  .pendekar-hotspot-pin,
-  .hotspot-detail-card,
-  .btn-toggle-3d,
-  #btnResetPendekarView {
+  body .pendekar-stage-interactive,
+  body .pendekar-hotspot-pin,
+  body .hotspot-detail-card,
+  body .btn-toggle-3d,
+  body #btnResetPendekarView {
     touch-action: manipulation;
   }
 
-  .viewer-stage-col {
+  body .viewer-stage-col {
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 5;
@@ -6227,21 +6259,21 @@ footer[id] {
     justify-content: center;
   }
 
-  .pendekar-camera-rig {
+  body .pendekar-camera-rig {
     width: 100%;
     height: 100%;
-    padding: 10px 10px 66px;
+    padding: 10px 10px 64px;
     transition: transform 500ms ease-in-out, opacity 500ms ease-in-out;
   }
 
-  .pendekar-character-frame {
+  body .pendekar-character-frame {
     width: auto;
     height: 100%;
     max-width: 78%;
     aspect-ratio: 3 / 4;
   }
 
-  .pendekar-focus-reticle {
+  body .pendekar-focus-reticle {
     transition:
       left 480ms ease-in-out,
       top 480ms ease-in-out,
@@ -6249,28 +6281,28 @@ footer[id] {
       opacity 420ms ease-in-out;
   }
 
-  .pendekar-stage-hud {
+  body .pendekar-stage-hud {
     position: absolute;
     left: 10px;
     right: 10px;
     bottom: 8px;
-    height: 54px;
+    height: 52px;
     justify-content: flex-end;
     gap: 3px;
     overflow: hidden;
   }
 
-  .hud-badge-pill {
-    font-size: 0.72rem;
-    padding: 3px 10px;
+  body .hud-badge-pill {
+    font-size: 0.77rem;
+    padding: 3px 9px;
     max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .hud-subtext {
-    font-size: 0.74rem;
+  body .hud-subtext {
+    font-size: 0.8rem;
     line-height: 1.25;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -6278,37 +6310,36 @@ footer[id] {
     overflow: hidden;
   }
 
-  /* 4. SERAGAM & IDENTITAS: Kartu atribut ringkas (judul 14px, desc 12px 2 baris, tombol Fokus kecil) */
-  .hotspot-detail-card {
-    padding: 10px 12px;
+  body .hotspot-detail-card {
+    padding: 9px 11px;
   }
 
-  .hotspot-card-head {
-    gap: 8px;
+  body .hotspot-card-head {
+    gap: 7px;
     margin-bottom: 4px;
   }
 
-  .hotspot-num-badge {
+  body .hotspot-num-badge {
     width: 22px;
     height: 22px;
-    font-size: 10px;
+    font-size: 0.77rem;
   }
 
-  .hotspot-detail-title {
-    font-size: 14px;
+  body .hotspot-detail-title {
+    font-size: 1rem;
     line-height: 1.25;
   }
 
-  .hotspot-zoom-chip {
-    font-size: 10px;
+  body .hotspot-zoom-chip {
+    font-size: 0.77rem;
     padding: 2px 7px;
     border-radius: 999px;
     background-color: var(--stat-icon-bg);
     white-space: nowrap;
   }
 
-  .hotspot-detail-text {
-    font-size: 12px;
+  body .hotspot-detail-text {
+    font-size: 0.846rem;
     line-height: 1.4;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -6316,92 +6347,114 @@ footer[id] {
     overflow: hidden;
   }
 
-  .hotspot-detail-card.active .hotspot-detail-text {
+  body .hotspot-detail-card.active .hotspot-detail-text {
     -webkit-line-clamp: unset;
     display: block;
     overflow: visible;
   }
 
-  /* C. PRESTASI UKM (9 kartu): tetap 2 kolom mirip desktop */
-  .champions-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 4b. PRESTASI UKM (9 kartu): Carousel geser horizontal (scroll-snap, lebar kartu 70%) */
+  body .champions-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
     gap: 10px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
+    padding: 2px 2px 8px;
+    scrollbar-width: none;
   }
 
-  .champion-bento {
-    padding: 11px 12px;
+  body .champions-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  body .champion-bento {
+    flex: 0 0 70%;
+    width: 70%;
+    min-width: 70%;
+    scroll-snap-align: start;
+    padding: 12px;
     gap: 6px;
   }
 
-  .champion-bento:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  body .champion-top-row {
+    gap: 6px;
   }
 
-  .champion-top-row {
-    gap: 4px;
-  }
-
-  .champion-rank-chip,
-  .champion-year-chip {
+  body .champion-rank-chip,
+  body .champion-year-chip {
     padding: 2px 7px;
   }
 
-  .champion-trophy-icon svg {
+  body .champion-trophy-icon svg {
     width: 11px;
     height: 11px;
   }
 
-  .champion-city-big {
-    font-size: 1.1rem;
+  body .champion-city-big {
+    font-size: 1.15rem;
     line-height: 1.15;
   }
 
-  .champion-event-summary {
-    font-size: 0.78rem;
-    line-height: 1.32;
+  body .champion-event-summary {
+    font-size: 0.85rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
-  /* 3. KARTU ATLET: padding 12px, avatar 40px di samping nama, maks 2 chip 1 baris ellipsis, link 12px */
-  .athletes-stack {
+  body #prestasi .section-head + .athletes-stack,
+  body #prestasi .section-head.section-head-split {
+    margin-top: 14px !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* 4a. KARTU ATLET: 2 kolom (>= 380px), avatar 40px, nama 14px, maks 2 chip 1 baris ellipsis, link 11px */
+  body .athletes-stack {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .athlete-bento-card {
+  body .athlete-bento-card {
     display: grid;
     grid-template-columns: 40px minmax(0, 1fr);
     column-gap: 8px;
     row-gap: 5px;
-    padding: 12px;
+    padding: 11px;
     align-items: center;
   }
 
-  .athlete-photo-wrap {
+  body .athlete-photo-wrap {
     grid-column: 1;
     grid-row: 1 / 3;
     align-self: start;
     padding-top: 0;
   }
 
-  .athlete-avatar-circle {
+  body .athlete-avatar-circle {
     width: 40px;
     height: 40px;
     border-width: 1.5px;
   }
 
-  .athlete-initials-text {
-    font-size: 0.92rem;
+  body .athlete-initials-text {
+    font-size: 0.96rem;
   }
 
-  .athlete-info-col {
+  body .athlete-info-col {
     display: contents;
   }
 
-  .athlete-name-big {
+  body .athlete-name-big {
     grid-column: 2;
     grid-row: 1;
-    font-size: 0.98rem;
+    font-size: 1.077rem;
     line-height: 1.18;
     margin: 0;
     white-space: nowrap;
@@ -6409,7 +6462,7 @@ footer[id] {
     text-overflow: ellipsis;
   }
 
-  .athlete-meta-row {
+  body .athlete-meta-row {
     grid-column: 2;
     grid-row: 2;
     min-width: 0;
@@ -6418,7 +6471,7 @@ footer[id] {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 3px 6px;
+    gap: 3px 5px;
     background: transparent;
     border: none;
     border-radius: 0;
@@ -6426,17 +6479,17 @@ footer[id] {
     margin: 0;
   }
 
-  .athlete-meta-row > div {
+  body .athlete-meta-row > div {
     min-width: 0;
     max-width: 100%;
   }
 
-  .athlete-bento-card .field-label {
+  body .athlete-bento-card .field-label {
     display: none;
   }
 
-  .athlete-stat-red {
-    font-size: 0.75rem;
+  body .athlete-stat-red {
+    font-size: 0.8rem;
     line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
@@ -6444,21 +6497,27 @@ footer[id] {
     max-width: 100%;
   }
 
-  .athlete-placeholder-muted {
-    font-size: 0.72rem;
+  body .athlete-placeholder-muted {
+    display: block;
+    font-size: 0.77rem;
     line-height: 1.25;
+    padding-right: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
   }
 
-  .athlete-mini-counters {
+  body .athlete-mini-counters {
     gap: 3px;
   }
 
-  .athlete-mini-pill {
-    padding: 1px 5px;
-    font-size: 0.72rem;
+  body .athlete-mini-pill {
+    padding: 1px 4px;
+    font-size: 0.77rem;
   }
 
-  .pill-list-wrap {
+  body .pill-list-wrap {
     grid-column: 1 / -1;
     grid-row: 3;
     display: flex;
@@ -6467,7 +6526,7 @@ footer[id] {
     margin: 2px 0 0;
   }
 
-  .athlete-title-chip {
+  body .athlete-title-chip {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -6477,55 +6536,74 @@ footer[id] {
     min-width: 0;
   }
 
-  .athlete-title-chip:nth-child(n+3) {
+  body .athlete-title-chip:nth-child(n+3) {
     display: none;
   }
 
-  .athlete-chip-rank {
+  body .athlete-chip-rank {
     flex-shrink: 0;
-    font-size: 0.72rem;
+    font-size: 0.77rem;
     white-space: nowrap;
   }
 
-  .athlete-chip-event {
+  body .athlete-chip-event {
     flex: 1;
     min-width: 0;
-    font-size: 0.72rem;
+    font-size: 0.77rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .athlete-placeholder-box {
+  body .athlete-placeholder-box {
     padding: 5px 8px;
-    font-size: 0.76rem;
+    font-size: 0.8rem;
   }
 
-  .athlete-card-action-bar {
+  body .athlete-card-action-bar {
     grid-column: 1 / -1;
     grid-row: 4;
     margin: 1px 0 0;
     padding-top: 5px;
+    min-width: 0;
+    overflow: hidden;
   }
 
-  .btn-athlete-view-all {
-    font-size: 12px;
+  body .btn-athlete-view-all {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 0.846rem;
     white-space: nowrap;
   }
 
-  /* 1. MODAL "PROFIL & REKOR ATLET" — BOTTOM SHEET MOBILE (TERANG & GELAP VIA CSS VARS) */
-  .athlete-modal-backdrop {
+  body .btn-athlete-view-all > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body .btn-athlete-view-all .view-all-arrow {
+    flex-shrink: 0;
+  }
+
+  /* 5. MODAL "PROFIL & REKOR ATLET" — BOTTOM SHEET (lebar 100%, 80dvh, radius 18px, slide-up 280ms, handle 36x4) */
+  body .athlete-modal-backdrop {
     align-items: flex-end;
     justify-content: center;
     padding: 0;
     overscroll-behavior: contain;
   }
 
-  .athlete-modal-dialog {
+  body .athlete-modal-dialog {
     width: 100%;
     max-width: 100%;
-    max-height: 82vh;
-    max-height: 82dvh;
+    max-height: 80vh;
+    max-height: 80dvh;
     border-radius: 18px 18px 0 0;
     border-bottom: none;
     border-left: none;
@@ -6541,13 +6619,12 @@ footer[id] {
     overscroll-behavior: contain;
   }
 
-  .athlete-modal-backdrop.is-open .athlete-modal-dialog {
+  body .athlete-modal-backdrop.is-open .athlete-modal-dialog {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* Handle geser 36x4px di bagian atas bottom sheet */
-  .athlete-modal-dialog::before {
+  body .athlete-modal-dialog::before {
     content: "";
     display: block;
     width: 36px;
@@ -6558,44 +6635,43 @@ footer[id] {
     flex-shrink: 0;
   }
 
-  /* Header modal sticky: avatar 52px kiri, nama 18px, close 32px kanan */
-  .athlete-modal-close {
-    top: 16px;
+  body .athlete-modal-close {
+    top: 15px;
     right: 14px;
     width: 32px;
     height: 32px;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     z-index: 6;
   }
 
-  .athlete-modal-header {
+  body .athlete-modal-header {
     position: sticky;
     top: 0;
     z-index: 4;
     background-color: var(--modal-bg);
     display: grid;
-    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-columns: 48px minmax(0, 1fr);
     column-gap: 10px;
-    row-gap: 6px;
+    row-gap: 5px;
     align-items: center;
     padding: 2px 0 10px;
     border-bottom: 1px solid var(--card-border);
   }
 
-  .athlete-modal-photo {
+  body .athlete-modal-photo {
     grid-column: 1;
     grid-row: 1 / 3;
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     align-self: center;
   }
 
-  .athlete-modal-bio {
+  body .athlete-modal-bio {
     display: contents;
   }
 
-  .athlete-modal-bio .card-kicker {
+  body .athlete-modal-bio .card-kicker {
     grid-column: 2;
     grid-row: 1;
     margin: 0 !important;
@@ -6604,17 +6680,16 @@ footer[id] {
     line-height: 1.2;
   }
 
-  .athlete-modal-name {
+  body .athlete-modal-name {
     grid-column: 2;
     grid-row: 2;
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.18;
     margin: 0;
     padding-right: 36px;
   }
 
-  /* Kartu "Kelas / Kategori" & "Total Kemenangan" berdampingan 2 kolom */
-  .athlete-modal-meta {
+  body .athlete-modal-meta {
     grid-column: 1 / -1;
     grid-row: 3;
     display: grid;
@@ -6623,191 +6698,189 @@ footer[id] {
     margin-top: 4px;
   }
 
-  .modal-meta-box {
+  body .modal-meta-box {
     padding: 10px;
     border-radius: 12px;
   }
 
-  .modal-meta-box .field-label {
+  body .modal-meta-box .field-label {
     font-size: 10px;
     letter-spacing: 0.05em;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
     gap: 4px;
   }
 
-  .modal-total-medals-tag {
+  body .modal-total-medals-tag {
     font-size: 10px;
   }
 
-  .athlete-modal-dialog .athlete-stat-red {
-    font-size: 12px;
+  body .athlete-modal-dialog .athlete-stat-red {
+    font-size: 11.5px;
     line-height: 1.3;
     white-space: normal;
   }
 
-  .medal-counters-grid {
+  body .medal-counters-grid {
     gap: 4px;
     margin-top: 0;
   }
 
-  .medal-counter-divider {
-    height: 24px;
+  body .medal-counter-divider {
+    height: 22px;
   }
 
-  .medal-counter-col {
+  body .medal-counter-col {
     padding: 0 2px;
   }
 
-  .medal-counter-top {
+  body .medal-counter-top {
     gap: 3px;
   }
 
-  .medal-counter-icon {
-    font-size: 13px;
+  body .medal-counter-icon {
+    font-size: 12px;
   }
 
-  .medal-counter-num {
+  body .medal-counter-num {
     font-size: 20px;
     line-height: 1.05;
   }
 
-  .medal-counter-label {
+  body .medal-counter-label {
     font-size: 10px;
     margin-top: 2px;
   }
 
-  /* Hanya area daftar juara yang scroll (overscroll-behavior: contain) */
-  .athlete-modal-body {
-    padding-top: 10px;
+  body .athlete-modal-body {
+    padding-top: 8px;
     flex: 1;
     min-height: 0;
     overflow: hidden;
   }
 
-  .athlete-modal-list-head {
+  body .athlete-modal-list-head {
     margin-bottom: 8px;
     gap: 6px;
   }
 
-  .athlete-modal-list-head .field-label {
+  body .athlete-modal-list-head .field-label {
     font-size: 10px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
   }
 
-  #athleteModalCountBadge {
+  body #athleteModalCountBadge {
     font-size: 10px;
     padding: 3px 8px;
   }
 
-  .athlete-modal-share-btn {
+  body .athlete-modal-share-btn {
     padding: 4px 9px;
     font-size: 11px;
     gap: 4px;
   }
 
-  .athlete-modal-titles-list {
+  body .athlete-modal-titles-list {
     flex: 1;
     min-height: 0;
     max-height: none;
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    gap: 8px;
-    padding: 2px 2px 14px 0;
+    gap: 6px;
+    padding: 2px 2px 12px 0;
   }
 
-  /* Baris daftar juara: maks 2 baris teks, padding 10px 12px, badge 26px, judul 13px, event 12px, tahun 10px */
-  .athlete-modal-title-item {
-    padding: 10px 12px;
-    gap: 10px;
-    border-radius: 12px;
+  body .athlete-modal-title-item {
+    padding: 8px 10px;
+    gap: 9px;
+    border-radius: 11px;
   }
 
-  .modal-title-num {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
+  body .modal-title-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
     flex-shrink: 0;
   }
 
-  .medal-badge-icon {
-    font-size: 13px;
+  body .medal-badge-icon {
+    font-size: 12px;
   }
 
-  .modal-title-content {
+  body .modal-title-content {
     min-width: 0;
     flex: 1;
   }
 
-  .modal-title-line1 {
-    font-size: 13px;
+  body .modal-title-line1 {
+    font-size: 12.5px;
     line-height: 1.25;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .modal-title-line2 {
-    font-size: 12px;
+  body .modal-title-line2 {
+    font-size: 11px;
     line-height: 1.25;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .modal-title-year-chip {
+  body .modal-title-year-chip {
     font-size: 10px;
-    padding: 2px 7px;
+    padding: 2px 6px;
     flex-shrink: 0;
   }
 
-  /* C. TIM PENGURUS: tetap 2 kolom mirip desktop, avatar kecil + ellipsis bila panjang */
-  .leaders-bento,
-  .board-bento {
+  /* 4d. TIM PENGURUS: 2 kolom, avatar 34px, nama 13px */
+  body .leaders-bento,
+  body .board-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .leaders-bento {
+  body .leaders-bento {
     margin-bottom: 10px;
   }
 
-  .leader-card,
-  .board-card-row {
+  body .leader-card,
+  body .board-card-row {
     padding: 10px;
     gap: 8px;
-    border-radius: 14px;
+    border-radius: 13px;
   }
 
-  .team-avatar-lg,
-  .team-avatar-md {
+  body .team-avatar-lg,
+  body .team-avatar-md {
     width: 34px;
     height: 34px;
     border-width: 1.5px;
   }
 
-  .team-avatar-lg .team-initials-text,
-  .team-avatar-md .team-initials-text {
-    font-size: 0.84rem;
+  body .team-avatar-lg .team-initials-text,
+  body .team-avatar-md .team-initials-text {
+    font-size: 0.9rem;
   }
 
-  .team-member-info {
+  body .team-member-info {
     display: flex;
     flex-direction: column;
     gap: 1px;
     min-width: 0;
   }
 
-  .team-member-info .card-kicker {
+  body .team-member-info .card-kicker {
     margin-bottom: 0 !important;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .leader-name,
-  .board-member-name {
-    font-size: 0.9rem;
+  body .leader-name,
+  body .board-member-name {
+    font-size: 1rem;
     line-height: 1.22;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -6815,217 +6888,225 @@ footer[id] {
     overflow: hidden;
   }
 
-  .board-recruit-cta {
-    font-size: 0.75rem;
+  body .board-recruit-cta {
+    font-size: 0.85rem;
     margin-top: 1px;
   }
 
-  /* 2. JEJAK TANDING: Ringkas (1 baris chip, judul 15px, event 12px ellipsis, tombol berita 28px sejajar kanan) */
-  .marquee-bar {
-    padding: 9px 0;
-    margin-bottom: 18px;
+  /* 4c. JEJAK TANDING: Padding 10px, gap 8px, 1 baris chip, judul 14px, event 11px ellipsis, tombol 26px */
+  body .marquee-bar {
+    padding: 8px 0;
+    margin-bottom: 16px;
   }
 
-  .timeline-vertical {
+  body .timeline-vertical {
     margin-left: 4px;
     padding-left: 14px;
     gap: 8px;
   }
 
-  .tl-item-card {
-    padding: 10px 12px;
-    border-radius: 14px;
+  body .tl-item-card {
+    padding: 10px;
+    border-radius: 13px;
   }
 
-  .tl-dot {
+  body .tl-dot {
     left: -21px;
-    top: 15px;
+    top: 14px;
     width: 10px;
     height: 10px;
     border-width: 2px;
   }
 
-  .tl-badges-row {
+  body .tl-badges-row {
     flex-wrap: nowrap !important;
     align-items: center;
     justify-content: space-between;
     gap: 6px !important;
-    margin-bottom: 6px !important;
+    margin-bottom: 5px !important;
   }
 
-  .tl-badges-row .badge-pill {
+  body .tl-badges-row .badge-pill {
     font-size: 10px;
-    padding: 2px 8px;
+    padding: 2px 7px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     min-width: 0;
   }
 
-  .tl-badges-row .badge-pill:last-child {
+  body .tl-badges-row .badge-pill:last-child {
     flex-shrink: 0;
   }
 
-  .tl-item-card h3.tl-title {
-    font-size: 15px !important;
-    line-height: 1.25;
+  body .tl-item-card h3.tl-title {
+    font-size: 14px !important;
+    line-height: 1.24;
     margin-bottom: 4px;
   }
 
-  .tl-meta-bar {
+  body .tl-meta-bar {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 6px 8px;
-    margin-top: 6px;
-    padding-top: 6px;
+    gap: 5px 8px;
+    margin-top: 5px;
+    padding-top: 5px;
   }
 
-  .tl-meta-info {
-    flex: 1 1 140px;
+  body .tl-meta-info {
+    flex: 1 1 130px;
     min-width: 0;
     gap: 0 !important;
   }
 
-  .tl-event-prefix,
-  .tl-year-line {
+  body .tl-event-prefix,
+  body .tl-year-line {
     display: none;
   }
 
-  .tl-event-line {
+  body .tl-event-line {
     display: block;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.3;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .tl-links-row {
+  body .tl-links-row {
     flex-shrink: 0;
     gap: 5px !important;
   }
 
-  .tl-news-btn {
-    height: 28px !important;
-    min-height: 28px !important;
-    max-height: 28px !important;
-    padding: 0 9px !important;
-    font-size: 11px !important;
+  body .tl-news-btn {
+    height: 26px !important;
+    min-height: 26px !important;
+    max-height: 26px !important;
+    padding: 0 8px !important;
+    font-size: 10.5px !important;
     white-space: nowrap;
   }
 
-  /* 5. FAQ & FOOTER: FAQ padding 10px 12px font 13px; Footer ikon 16px, teks 12px, gap kontak 8px */
-  .faq-trigger {
-    min-height: 40px;
-    padding: 10px 12px;
-    gap: 8px;
-    font-size: 13px;
+  /* 6. FAQ, AGENDA, CTA, FOOTER & TOMBOL WA MENGAMBANG */
+  body .agenda-bento-card,
+  body .cta-red-card {
+    padding: 14px;
+    gap: 10px;
   }
 
-  .faq-q-num {
-    width: 22px;
-    height: 22px;
+  body .faq-trigger {
+    min-height: 38px;
+    padding: 9px 12px;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+
+  body .faq-q-num {
+    width: 20px;
+    height: 20px;
     font-size: 10px;
   }
 
-  .faq-panel {
-    padding: 0 12px 10px;
+  body .faq-panel {
+    padding: 0 12px 9px;
   }
 
-  .faq-answer {
-    font-size: 13px;
+  body .faq-answer {
+    font-size: 12.5px;
     line-height: 1.5;
   }
 
-  .footer {
-    padding: 26px 0 74px;
+  body .footer {
+    padding: 26px 0 72px;
     font-size: 12px;
   }
 
-  .footer-grid {
+  body .footer-grid {
     gap: 14px;
     padding-bottom: 14px;
   }
 
-  .footer-info-item {
+  body .footer-info-item {
     margin-top: 10px;
   }
 
-  .footer-svg-icon,
-  .footer-socials svg {
+  body .footer-svg-icon,
+  body .footer-socials svg {
     width: 16px;
     height: 16px;
   }
 
-  .footer-icon-link,
-  .footer-icon-row {
+  body .footer-icon-link,
+  body .footer-icon-row {
     font-size: 12px;
     gap: 8px;
     margin-top: 4px;
   }
 
-  .footer-socials {
+  body .footer-socials {
     gap: 8px;
     margin-top: 6px;
   }
 
-  .footer-socials a {
+  body .footer-socials a {
     padding: 8px 10px;
     font-size: 12px;
     gap: 8px;
   }
 
-  .footer-social-left {
+  body .footer-social-left {
     gap: 8px;
   }
 
-  .footer-social-handle {
+  body .footer-social-handle {
     font-size: 12px;
   }
 
-  .footer-quick-nav {
-    padding: 12px 0;
+  body .footer-quick-nav {
+    padding: 10px 0;
   }
 
-  .footer-quick-links {
+  body .footer-quick-links {
     gap: 6px 12px;
   }
 
-  .footer-quick-links a,
-  .footer-bottom,
-  .back-top-link {
+  body .footer-quick-links a,
+  body .footer-bottom,
+  body .back-top-link {
     font-size: 12px;
   }
 
-  /* C. TOMBOL WHATSAPP MENGAMBANG: 44px */
-  .floating-wa-btn {
+  body .floating-wa-btn {
     width: 44px;
     height: 44px;
     right: max(14px, env(safe-area-inset-right));
     bottom: max(14px, env(safe-area-inset-bottom));
   }
 
-  .floating-wa-btn svg {
+  body .floating-wa-btn svg {
     width: 20px;
     height: 20px;
   }
-}
 
-/* Kartu atlet turun ke 1 kolom HANYA di bawah 400px agar teks & chip juara tidak terpotong */
-@media (max-width: 399px) {
-  .athletes-stack {
-    grid-template-columns: 1fr;
+  /* Di bawah 380px: kartu atlet jadi 1 kolom horizontal (avatar kiri, isi kanan) */
+  @media (max-width: 379px) {
+    body .athletes-stack {
+      grid-template-columns: 1fr;
+    }
+
+    body .athlete-bento-card {
+      grid-template-columns: 40px minmax(0, 1fr);
+      padding: 10px 12px;
+    }
   }
-}
 
-/* Hormati prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  @media (prefers-reduced-motion: reduce) {
+    body .athlete-modal-dialog,
+    body .nav-menu,
+    body .pendekar-camera-rig,
+    body .pendekar-focus-reticle {
+      transition: none !important;
+    }
   }
 }
