@@ -36,58 +36,57 @@ const UKM_DATA = {
   // 2. DAFTAR PERGURUAN NAUNGAN (MELAYANG DI HERO & TAMPIL DI SECTION 02)
   // Catatan:
   // - fullName    : Nama lengkap resmi perguruan (kosongkan agar pakai 'nama').
-  // - description : Deskripsi singkat 1 kalimat (kosongkan -> tampil "Info segera diperbarui").
-  // - contactUrl  : Link kontak WA/IG khusus perguruan (kosongkan -> otomatis ke WA UKM).
+  // - description : Penjelasan singkat mengenai perguruan tersebut.
   // ==========================================================================
   perguruan: [
     {
       nama: "IKSPI Kera Sakti",
       logo: "/assets/logos/perguruan-1.png",
       fullName: "IKSPI Kera Sakti",
-      description: "",
-      contactUrl: ""
+      description:
+        "Ikatan Keluarga Silat Putra Indonesia (IKSPI) Kera Sakti adalah perguruan pencak silat asal Madiun yang memadukan jurus silat Nusantara dengan teknik kungfu aliran kera serta pembinaan kerohanian."
     },
     {
       nama: "Perisai Diri",
       logo: "/assets/logos/perguruan-2.png",
       fullName: "Perisai Diri",
-      description: "",
-      contactUrl: ""
+      description:
+        "Keluarga Silat Nasional Indonesia Perisai Diri adalah perguruan pencak silat asal Surabaya yang dikenal dengan teknik serang-hindar cepat, terukur, dan efektif."
     },
     {
       nama: "INSEBA",
       logo: "/assets/logos/perguruan-3.png",
-      fullName: "INSEBA",
-      description: "",
-      contactUrl: ""
+      fullName: "INSEBA (Indonesia Seni Bela Diri)",
+      description:
+        "Indonesia Seni Bela Diri (INSEBA) adalah perguruan pencak silat modern asal Surakarta yang memadukan pencak silat dengan unsur karate, judo, dan bela diri praktis di bawah naungan IPSI."
     },
     {
       nama: "Setia Hati Terate",
       logo: "/assets/logos/perguruan-4.png",
-      fullName: "Setia Hati Terate",
-      description: "",
-      contactUrl: ""
+      fullName: "Persaudaraan Setia Hati Terate (PSHT)",
+      description:
+        "Persaudaraan Setia Hati Terate (PSHT) adalah perguruan pencak silat asal Madiun yang menjunjung tinggi nilai persaudaraan, olah raga bela diri, serta pembentukan pribadi berbudi pekerti luhur."
     },
     {
       nama: "GABSIMO",
       logo: "/assets/logos/perguruan-5.png",
-      fullName: "GABSIMO",
-      description: "",
-      contactUrl: ""
+      fullName: "GABSIMO (Gabungan Silat Modern)",
+      description:
+        "Gabungan Silat Modern (GABSIMO) adalah perguruan pencak silat asal Jepara, Jawa Tengah, yang menggabungkan teknik bela diri modern untuk melatih ketahanan fisik, pertahanan diri, dan kedisiplinan."
     },
     {
       nama: "Pagar Nusa",
       logo: "/assets/logos/perguruan-6.png",
-      fullName: "Pagar Nusa",
-      description: "",
-      contactUrl: ""
+      fullName: "PSNU Pagar Nusa",
+      description:
+        "Pencak Silat Nahdlatul Ulama (PSNU) Pagar Nusa adalah perguruan pencak silat di bawah naungan NU yang memadukan seni bela diri tradisional Nusantara dengan akhlak mulia dan pengabdian kepada bangsa."
     },
     {
       nama: "Setia Hati Winongo",
       logo: "/assets/logos/perguruan-7.png",
-      fullName: "Setia Hati Winongo",
-      description: "",
-      contactUrl: ""
+      fullName: "Persaudaraan Setia Hati Winongo (PSHW)",
+      description:
+        "Persaudaraan Setia Hati Winongo Tunas Muda (PSHW) adalah perguruan pencak silat asal Madiun yang mengutamakan ikatan persaudaraan, olah kanuragan, dan olah batin untuk membentuk karakter ksatria."
     }
     /*
     // CONTOH MENAMBAH PERGURUAN BARU (Hapus komentar untuk mengaktifkan):
@@ -95,8 +94,7 @@ const UKM_DATA = {
       nama: "[Nama Perguruan]",
       logo: "/assets/logos/perguruan-8.png",
       fullName: "[Nama Lengkap Perguruan]",
-      description: "[Deskripsi satu kalimat perguruan]",
-      contactUrl: "https://wa.me/6289680755567"
+      description: "[Deskripsi singkat satu kalimat tentang perguruan]"
     }
     */
   ],
@@ -485,15 +483,12 @@ const UKM_DATA = {
       {
         number: "10",
         badge: "Atlet Berprestasi USM",
-        name: "Ferdi Wiratama",
+        name: "Farhan Akif Wibowo",
         photo: "/assets/photos/placeholder-atlet.svg",
-        categoryClass: "Kelas C Dewasa Putra",
-        totalWins: "[Isi total kemenangan]",
+        categoryClass: "Kelas E Dewasa Putra",
+        totalWins: "1 Medali (1 Perak)",
         titles: [
-          "[Isi daftar juara 1 — nama kejuaraan, tingkat & tahun]",
-          "[Isi daftar juara 2 — nama kejuaraan, tingkat & tahun]",
-          "[Isi daftar juara 3 — nama kejuaraan, tingkat & tahun]",
-          "[Isi daftar juara 4 — nama kejuaraan, tingkat & tahun]"
+          "Juara 2 Kelas E Dewasa — PU Tech Open Championship II 2026"
         ]
       }
     ]
