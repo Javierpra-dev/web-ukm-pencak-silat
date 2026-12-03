@@ -521,21 +521,21 @@ function renderPage() {
       (t) => `
       <article class="tl-item-card luxury-tilt-card ${t.isLatest ? "is-latest" : ""} gs-reveal">
         <span class="tl-dot" aria-hidden="true"></span>
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 10px;">
+        <div class="tl-badges-row" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 10px;">
           <span class="badge-pill ${t.isLatest ? "badge-red" : "badge-cream"}">${t.badge}</span>
           <span class="badge-pill badge-cream">${t.result}</span>
         </div>
-        <h3 style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 700;">
+        <h3 class="tl-title" style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 700;">
           Kejuaraan ${t.city} — ${t.result}
         </h3>
         <div class="tl-meta-bar" style="justify-content: space-between; align-items: center;">
-          <div style="display: flex; flex-wrap: wrap; gap: 10px 24px;">
-            <span>Nama Event Resmi: <strong style="color: var(--text-black);">${t.officialEventName}</strong></span>
-            <span>Waktu: <strong style="color: var(--text-black);">${t.year}</strong></span>
+          <div class="tl-meta-info" style="display: flex; flex-wrap: wrap; gap: 10px 24px;">
+            <span class="tl-event-line"><span class="tl-event-prefix">Nama Event Resmi: </span><strong style="color: var(--text-black);">${t.officialEventName}</strong></span>
+            <span class="tl-year-line">Waktu: <strong style="color: var(--text-black);">${t.year}</strong></span>
           </div>
           ${
             t.links && t.links.length
-              ? `<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              ? `<div class="tl-links-row" style="display: flex; flex-wrap: wrap; gap: 8px;">
                   ${t.links
                     .map(
                       (l) => `
@@ -543,7 +543,7 @@ function renderPage() {
                         href="${sanitizeUrl(l.url)}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="btn btn-outline btn-sm"
+                        class="btn btn-outline btn-sm tl-news-btn"
                         style="font-size: 0.78rem; padding: 7px 14px; min-height: 34px;"
                       >
                         ${escapeHtml(l.label)} &nearr;
@@ -997,6 +997,21 @@ function setupPendekar3D() {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let isAnimating = !prefersReduced;
   let activeIndex = -1;
+  let lastHotspotActionAt = 0;
+  const HOTSPOT_DEBOUNCE_MS = 300;
+
+  function ensureStageInViewSmooth() {
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    const headerOffset = window.innerWidth <= 640 ? 60 : 84;
+    const isOutOfView = rect.bottom < headerOffset + 40 || rect.top > window.innerHeight - 60;
+    if (isOutOfView) {
+      stage.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "nearest"
+      });
+    }
+  }
 
   function syncRotateButton() {
     if (!btnRotate) return;
@@ -1077,11 +1092,15 @@ function setupPendekar3D() {
   }
 
   window.selectHotspot = function (index) {
+    const now = Date.now();
+    if (now - lastHotspotActionAt < HOTSPOT_DEBOUNCE_MS) return;
+    lastHotspotActionAt = now;
+
     const h = m.hotspots[index];
     if (!h) return;
 
     if (activeIndex === index) {
-      window.resetPendekarView();
+      window.resetPendekarView(true);
       return;
     }
 
@@ -1099,9 +1118,17 @@ function setupPendekar3D() {
       pin.setAttribute("aria-pressed", String(isActive));
     });
 
-    const scale = h.zoomScale || 1.38;
-    const panX = h.panX || "0%";
-    const panY = h.panY || "0%";
+    const isMobileView = window.innerWidth <= 640;
+    const rawScale = h.zoomScale || 1.38;
+    const scale = isMobileView ? Math.min(rawScale, 1.3) : rawScale;
+    const scalePan = (val) => {
+      if (!isMobileView) return val || "0%";
+      const num = parseFloat(val);
+      return isNaN(num) ? "0%" : `${(num * 0.65).toFixed(1)}%`;
+    };
+    const panX = scalePan(h.panX);
+    const panY = scalePan(h.panY);
+
     cameraRig.style.transform = `scale(${scale}) translate3d(${panX}, ${panY}, 0px)`;
     stage.classList.add("is-zoomed");
 
@@ -1129,9 +1156,14 @@ function setupPendekar3D() {
     if (btnReset) {
       btnReset.style.display = "inline-flex";
     }
+    ensureStageInViewSmooth();
   };
 
-  window.resetPendekarView = function () {
+  window.resetPendekarView = function (skipDebounce) {
+    const now = Date.now();
+    if (!skipDebounce && now - lastHotspotActionAt < HOTSPOT_DEBOUNCE_MS) return;
+    lastHotspotActionAt = now;
+
     activeIndex = -1;
     document.querySelectorAll(".hotspot-detail-card").forEach((c) => {
       c.classList.remove("active");
@@ -1242,6 +1274,11 @@ function setupAthleteModal() {
   const listHead = document.querySelector(".athlete-modal-list-head");
   if (!backdrop) return;
 
+  // Pastikan backdrop modal berada langsung di body agar z-index selalu di atas navbar & tombol WA mengambang
+  if (backdrop.parentElement !== document.body) {
+    document.body.appendChild(backdrop);
+  }
+
   // Bungkus list dengan wrapper scroll-fade jika belum dibungkus
   if (listEl && !listEl.parentElement.classList.contains("athlete-modal-scroll-wrap")) {
     const scrollWrap = document.createElement("div");
@@ -1297,6 +1334,61 @@ function setupAthleteModal() {
       window.closeAthleteModal();
     }
   });
+
+  // Geser ke bawah (swipe-down) untuk menutup bottom sheet khusus di mobile <= 640px
+  const dialog = backdrop.querySelector(".athlete-modal-dialog");
+  if (dialog) {
+    let startY = 0;
+    let currentDy = 0;
+    let dragging = false;
+
+    dialog.addEventListener(
+      "touchstart",
+      (e) => {
+        if (window.innerWidth > 640 || !backdrop.classList.contains("is-open")) return;
+        const inList = e.target.closest("#athleteModalTitlesList");
+        if (inList && listEl && listEl.scrollTop > 0) return;
+        startY = e.touches[0].clientY;
+        currentDy = 0;
+        dragging = true;
+      },
+      { passive: true }
+    );
+
+    dialog.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!dragging) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy > 0) {
+          currentDy = dy;
+          dialog.style.transition = "none";
+          dialog.style.transform = `translateY(${Math.min(dy, 280)}px)`;
+        } else {
+          dragging = false;
+          dialog.style.transition = "";
+          dialog.style.transform = "";
+        }
+      },
+      { passive: true }
+    );
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      dialog.style.transition = "";
+      if (currentDy > 80) {
+        dialog.style.transform = "";
+        window.closeAthleteModal();
+      } else {
+        dialog.style.transform = "";
+      }
+      currentDy = 0;
+    };
+
+    dialog.addEventListener("touchend", endDrag, { passive: true });
+    dialog.addEventListener("touchcancel", endDrag, { passive: true });
+  }
 }
 
 window.openAthleteModal = function (index) {
@@ -1465,16 +1557,28 @@ window.openAthleteModal = function (index) {
     };
   }
 
+  const dialog = backdrop.querySelector(".athlete-modal-dialog");
+  if (dialog) {
+    dialog.style.transform = "";
+    dialog.style.transition = "";
+  }
   backdrop.classList.add("is-open");
   backdrop.setAttribute("aria-hidden", "false");
+  document.documentElement.style.overflow = "hidden";
   document.body.style.overflow = "hidden";
 };
 
 window.closeAthleteModal = function () {
   const backdrop = document.getElementById("athleteModalBackdrop");
   if (!backdrop) return;
+  const dialog = backdrop.querySelector(".athlete-modal-dialog");
+  if (dialog) {
+    dialog.style.transform = "";
+    dialog.style.transition = "";
+  }
   backdrop.classList.remove("is-open");
   backdrop.setAttribute("aria-hidden", "true");
+  document.documentElement.style.overflow = "";
   document.body.style.overflow = "";
 };
 
